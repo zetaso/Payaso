@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dtc61v84diq82"]
+
+[node name="Player" type="Node3D" unique_id=1280943325]
+transform = Transform3D(1, 0, 0, 0, 0.9789588, 0.20405774, 0, -0.20405774, 0.9789588, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=922893362]

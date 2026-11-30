@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://d0sj4x76dhalb"]
+
+[ext_resource type="PackedScene" uid="uid://dtc61v84diq82" path="res://scenes/player.tscn" id="1_cgud6"]
+[ext_resource type="ArrayMesh" uid="uid://dxl1ijf2axxns" path="res://payaso_fondo.obj" id="1_kc8py"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3ain7"]
+
+[node name="Root Scene" type="Node3D" unique_id=1029756400]
+
+[node name="Player" parent="." unique_id=1280943325 instance=ExtResource("1_cgud6")]
+transform = Transform3D(1, 0, 0, 0, 0.9789588, 0.20405774, 0, -0.20405774, 0.9789588, 0, 6, 5)
+
+[node name="PayasoFondo" type="MeshInstance3D" parent="." unique_id=1189229266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+mesh = ExtResource("1_kc8py")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1649378506]
+transform = Transform3D(0.1, 0, 0, 0, -2.84124e-07, -0.1, 0, 6.5, -4.371139e-09, 0, 4.85, 1)
+mesh = SubResource("CylinderMesh_3ain7")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1516668749]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 15, 1)
+light_energy = 2.0
+spot_range = 20.0
+spot_angle = 30.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1336797118]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+light_energy = 0.2
+sky_mode = 1
