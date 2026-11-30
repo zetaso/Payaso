@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dtc61v84diq82" path="res://scenes/player.tscn" id="1_cgud6"]
 [ext_resource type="ArrayMesh" uid="uid://dxl1ijf2axxns" path="res://payaso_fondo.obj" id="1_kc8py"]
+[ext_resource type="Script" uid="uid://cm4bmw5tqattp" path="res://scripts/player.gd" id="2_sfakk"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_3ain7"]
 
@@ -9,6 +10,7 @@
 
 [node name="Player" parent="." unique_id=1280943325 instance=ExtResource("1_cgud6")]
 transform = Transform3D(1, 0, 0, 0, 0.9789588, 0.20405774, 0, -0.20405774, 0.9789588, 0, 6, 5)
+script = ExtResource("2_sfakk")
 
 [node name="PayasoFondo" type="MeshInstance3D" parent="." unique_id=1189229266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
