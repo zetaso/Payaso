@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d1hq8ta31soew"]
+
+[ext_resource type="Script" uid="uid://bjw3tr2gfkjub" path="res://scripts/Enemies/thrower_enemy.gd" id="1_50h8k"]
+
+[node name="ThrowerEnemy" type="Node3D" unique_id=1970626190]
+script = ExtResource("1_50h8k")
+
+[node name="PrepareAttack" type="Timer" parent="." unique_id=1568826482]
+one_shot = true
+
+[node name="EmergencyTimer" type="Timer" parent="." unique_id=1209879326]
+one_shot = true
+
+[connection signal="timeout" from="PrepareAttack" to="." method="_on_prepare_attack_timeout"]
+[connection signal="timeout" from="EmergencyTimer" to="." method="_on_emergency_timer_timeout"]

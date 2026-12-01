@@ -2,6 +2,7 @@ extends Node3D
 
 #var velocity: Vector3 = Vector3.ZERO
 @export var speed: float = 0.0
+@export var health: int = 3
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

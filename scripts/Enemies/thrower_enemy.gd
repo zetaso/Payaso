@@ -1,0 +1,37 @@
+extends Node3D
+
+@onready var prepTimer = $PrepareAttack #Puesto como "oneshot" en su propiedad, para que no se dispare de nuevo
+@onready var emergencyTimer = $EmergencyTimer #"oneshot" tambien
+@export var prepTime:float = 3.0
+@export var maxTimeAlive:float = 5.0
+@export var projectileSpeed = 5.0
+
+
+func _ready() -> void:
+	prepTimer.start(prepTime) 
+
+
+func _DoAttack() -> void:
+	print("Toma pastelaso jijijija")
+	#Hacer ataque
+	#Esperar al on_resolve
+	#Automatarse
+
+#El player deberia tener una signal que haga resolución del ataque (si es que lo esquivó o lo achuntó)
+#func on_resolve(res:boolean):
+#	if res:
+#		TROLIE AL JUGADOR, PAIASO FELIH :D
+#	else:
+#		ME TROLIO EL JUGADOR, PAIASO TRISTE :C
+#   En cualquiera de los casos, me autodestruyo, ya cumpli mi función
+#	
+
+
+func _on_prepare_attack_timeout() -> void:
+	_DoAttack()
+	emergencyTimer.start(maxTimeAlive)
+
+# En caso de que nunca se resolvio el ataque por x motivo
+func _on_emergency_timer_timeout() -> void:
+	print("me mori")
+	self.queue_free() #Killing myself
