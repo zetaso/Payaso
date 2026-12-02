@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bm065yl0c2wha"]
+
+[ext_resource type="PackedScene" uid="uid://ro0e8tavmrkt" path="res://Assets/payaso_fondo.glb" id="1_h3e5v"]
+
+[node name="payaso_fondo" unique_id=379103393 instance=ExtResource("1_h3e5v")]

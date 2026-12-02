@@ -5,11 +5,13 @@ extends Node3D
 @export var prepTime:float = 3.0
 @export var maxTimeAlive:float = 5.0
 @export var projectileSpeed = 5.0
+@export var never_kill_yourself = false #<- solo para debug
 
 signal enemy_goes_away
 
 func _ready() -> void:
-	prepTimer.start(prepTime) 
+	if !never_kill_yourself:
+		prepTimer.start(prepTime) 
 
 
 func _DoAttack() -> void:

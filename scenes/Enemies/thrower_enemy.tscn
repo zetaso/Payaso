@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d1hq8ta31soew"]
 
 [ext_resource type="Script" uid="uid://bjw3tr2gfkjub" path="res://scripts/Enemies/thrower_enemy.gd" id="1_50h8k"]
-[ext_resource type="Texture2D" uid="uid://jvws1okul3v4" path="res://Assets/paiaso.png" id="2_xknxy"]
+[ext_resource type="Texture2D" uid="uid://c4eqavuqi8txa" path="res://Assets/payasopie.png" id="2_xknxy"]
 
 [node name="ThrowerEnemy" type="Node3D" unique_id=1970626190]
 script = ExtResource("1_50h8k")
@@ -14,6 +14,8 @@ one_shot = true
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=770258454]
 billboard = 1
+texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_xknxy")
 
 [connection signal="timeout" from="PrepareAttack" to="." method="_on_prepare_attack_timeout"]
