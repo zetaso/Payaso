@@ -6,6 +6,7 @@ extends Node3D
 @export var maxTimeAlive:float = 5.0
 @export var projectileSpeed = 5.0
 
+signal enemy_goes_away
 
 func _ready() -> void:
 	prepTimer.start(prepTime) 
@@ -34,4 +35,5 @@ func _on_prepare_attack_timeout() -> void:
 # En caso de que nunca se resolvio el ataque por x motivo
 func _on_emergency_timer_timeout() -> void:
 	print("me mori")
+	emit_signal("enemy_goes_away")
 	self.queue_free() #Killing myself

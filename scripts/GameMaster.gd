@@ -28,6 +28,9 @@ func _on_timer_timeout() -> void:
 		if RNG.randi_range(0,20) <= AI_Thrower:
 			var thrower = thrower_enemy.instantiate() #SPAWNEA UN MALARDO
 			add_child(thrower)
+			
+			#ternario para ver si aparece a la izquierda o a la derecha
+			thrower.position = Vector3(player.position.x + 20, player.position.y,player.position.z) if RNG.randi_range(0,1) else Vector3(player.position.x - 20, player.position.y,player.position.z)
 			enemy_queue.append(thrower)
 			currentEnemyQuantity = currentEnemyQuantity + 1
 			print("Lanzador spawneado")

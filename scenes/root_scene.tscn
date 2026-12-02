@@ -13,21 +13,22 @@ script = ExtResource("1_docf2")
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 
 [node name="Player" parent="." unique_id=1280943325 instance=ExtResource("1_cgud6")]
-transform = Transform3D(1, 0, 0, 0, 0.9789588, 0.20405774, 0, -0.20405774, 0.9789588, 0, 30, 25)
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 30, 30.490654)
+speed = 5.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1649378506]
 transform = Transform3D(0.5, 0, 0, 0, -1.4206202e-06, -0.5, 0, 32.5, -2.1855694e-08, 0, 24.25, 0)
 mesh = SubResource("CylinderMesh_3ain7")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1516668749]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 15, 1)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 51.564587, 1)
 light_energy = 2.0
-spot_range = 20.0
+spot_range = 122.428
 spot_angle = 30.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1336797118]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
-light_energy = 0.2
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 71.77207, 0)
+light_energy = 0.765
 sky_mode = 1
 
 [node name="Timer" type="Timer" parent="." unique_id=1919955732]
