@@ -2,12 +2,12 @@ extends Node3D
 
 @onready var prepTimer = $PrepareAttack #Puesto como "oneshot" en su propiedad, para que no se dispare de nuevo
 @onready var emergencyTimer = $EmergencyTimer #"oneshot" tambien
+@onready var pai = preload("res://scenes/Enemies/pai.tscn")
 @export var prepTime:float = 3.0
 @export var maxTimeAlive:float = 5.0
 @export var projectileSpeed = 5.0
 @export var never_kill_yourself = false #<- solo para debug
 
-signal enemy_goes_away
 
 func _ready() -> void:
 	if !never_kill_yourself:
@@ -16,6 +16,9 @@ func _ready() -> void:
 
 func _DoAttack() -> void:
 	print("Toma pastelaso jijijija")
+	var paidelimon = pai.instantiate()
+	paidelimon.speed = projectileSpeed
+	add_child(paidelimon)
 	#Hacer ataque
 	#Esperar al on_resolve
 	#Automatarse
@@ -37,5 +40,5 @@ func _on_prepare_attack_timeout() -> void:
 # En caso de que nunca se resolvio el ataque por x motivo
 func _on_emergency_timer_timeout() -> void:
 	print("me mori")
-	emit_signal("enemy_goes_away")
+	GlobalSignals.enemy_dead.emit()
 	self.queue_free() #Killing myself

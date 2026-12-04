@@ -1,6 +1,7 @@
 extends Node3D
 @onready var timer = $Timer
 @onready var player = $Player
+@onready var finishLine = $Finish
 
 @onready var thrower_enemy = preload("res://scenes/Enemies/thrower_enemy.tscn")
 @export var enemy_queue = []
@@ -16,11 +17,18 @@ extends Node3D
 var currentEnemyQuantity = 0
 var RNG = RandomNumberGenerator.new()
 
+
 func _ready() -> void:
+	GlobalSignals.enemy_dead.connect(_on_enemy_dead)
 	if self.game_seed != -1:
 		RNG.seed = self.game_seed
 	print("Seed de la partida: " + str(RNG.seed))
 	timer.start(spawn_interval)
+
+#does not work for now
+#func _process(delta: float) -> void:
+#	if player.global_position.is_equal_approx(finishLine.global_position):
+#		print("EL JUGADOR GANA")
 
 #Signal, se triggerea cada vez que el timer de la escena llega a su wait time.
 func _on_timer_timeout() -> void:
@@ -32,8 +40,11 @@ func _on_timer_timeout() -> void:
 			#ternario para ver si aparece a la izquierda o a la derecha
 			thrower.position = Vector3(player.position.x + 20, player.position.y,player.position.z) if RNG.randi_range(0,1) else Vector3(player.position.x - 20, player.position.y,player.position.z)
 			enemy_queue.append(thrower)
-			currentEnemyQuantity = currentEnemyQuantity + 1
+			currentEnemyQuantity += 1
 			print("Lanzador spawneado")
 		else: #<- Debug
 			print("No spawnie nada")
 		#timer.start(spawn_interval) #<- empieza el timer de nuevo
+
+func _on_enemy_dead():
+	currentEnemyQuantity -= 1

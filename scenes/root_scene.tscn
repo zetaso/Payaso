@@ -6,6 +6,10 @@
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_3ain7"]
 
+[sub_resource type="Environment" id="Environment_k0h2g"]
+background_mode = 2
+ambient_light_source = 2
+
 [node name="Root Scene" type="Node3D" unique_id=1029756400]
 script = ExtResource("1_docf2")
 
@@ -13,8 +17,8 @@ script = ExtResource("1_docf2")
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 
 [node name="Player" parent="." unique_id=1280943325 instance=ExtResource("1_cgud6")]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 30, 30.490654)
-speed = 5.0
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 30, 32)
+speed = 2.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1649378506]
 transform = Transform3D(0.5, 0, 0, 0, -1.4206202e-06, -0.5, 0, 32.5, -2.1855694e-08, 0, 24.25, 0)
@@ -22,16 +26,30 @@ mesh = SubResource("CylinderMesh_3ain7")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1516668749]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 51.564587, 1)
-light_energy = 2.0
-spot_range = 122.428
-spot_angle = 30.0
+visible = false
+light_energy = 16.0
+spot_range = 81.106
+spot_angle = 49.6
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1336797118]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 71.77207, 0)
+visible = false
 light_energy = 0.765
 sky_mode = 1
 
 [node name="Timer" type="Timer" parent="." unique_id=1919955732]
 process_callback = 0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=362191282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 57.571407, 0)
+light_color = Color(1, 0.68, 0.68, 1)
+light_energy = 16.0
+omni_range = 96.949
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1812014371]
+environment = SubResource("Environment_k0h2g")
+
+[node name="Finish" type="Node3D" parent="." unique_id=464161788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, -32)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

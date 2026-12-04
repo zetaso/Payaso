@@ -5,6 +5,7 @@
 
 [node name="ThrowerEnemy" type="Node3D" unique_id=1970626190]
 script = ExtResource("1_50h8k")
+projectileSpeed = 10.0
 
 [node name="PrepareAttack" type="Timer" parent="." unique_id=1568826482]
 one_shot = true
