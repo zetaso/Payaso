@@ -4,6 +4,7 @@ extends Node3D
 @onready var finishLine = $Finish
 
 @onready var thrower_enemy = preload("res://scenes/Enemies/thrower_enemy.tscn")
+@onready var nino = preload("res://scenes/Enemies/nino.tscn")
 @export var enemy_queue = []
 @export var game_seed: int = -1
 @export var spawn_interval: float = 3.0
@@ -13,22 +14,25 @@ extends Node3D
 #El limite es 20, mientras mas alto, mas probabilidad hay de que aparezcan
 
 @export var AI_Thrower: int = 5
+@export var ninoIsActivated: bool = false
 
 var currentEnemyQuantity = 0
-var RNG = RandomNumberGenerator.new()
+var RNG = GlobalSignals.RNG
 
 
 func _ready() -> void:
 	GlobalSignals.enemy_dead.connect(_on_enemy_dead)
+	GlobalSignals.finish_reached.connect(_on_finish_reached)
 	if self.game_seed != -1:
 		RNG.seed = self.game_seed
 	print("Seed de la partida: " + str(RNG.seed))
+	
+	if ninoIsActivated:
+		#spawn nino
+		var ninoInstance = nino.instantiate()
+		add_child(ninoInstance)
+		ninoInstance.position = Vector3(0,29,30)
 	timer.start(spawn_interval)
-
-#does not work for now
-#func _process(delta: float) -> void:
-#	if player.global_position.is_equal_approx(finishLine.global_position):
-#		print("EL JUGADOR GANA")
 
 #Signal, se triggerea cada vez que el timer de la escena llega a su wait time.
 func _on_timer_timeout() -> void:
@@ -48,3 +52,6 @@ func _on_timer_timeout() -> void:
 
 func _on_enemy_dead():
 	currentEnemyQuantity -= 1
+
+func _on_finish_reached():
+	print("El jugador GANA")

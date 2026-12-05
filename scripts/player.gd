@@ -1,3 +1,4 @@
+class_name Player 
 extends Node3D
 
 #var velocity: Vector3 = Vector3.ZERO
@@ -36,6 +37,7 @@ func take_damage(dmg: int) -> void:
 	GlobalSignals.health_change.emit(health)
 	if health <=0:
 		print("skill issue")
+		GlobalSignals.game_over.emit()
 
 func _on_resolved_failed(dmg):
 	take_damage(dmg)

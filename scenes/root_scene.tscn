@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dtc61v84diq82" path="res://scenes/player.tscn" id="1_cgud6"]
 [ext_resource type="Script" uid="uid://iwj7ufkbqj0e" path="res://scripts/GameMaster.gd" id="1_docf2"]
 [ext_resource type="PackedScene" uid="uid://ro0e8tavmrkt" path="res://Assets/payaso_fondo.glb" id="2_sfakk"]
+[ext_resource type="PackedScene" uid="uid://raa60x5b6bqa" path="res://scenes/finish.tscn" id="4_docf2"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_3ain7"]
 
@@ -12,6 +13,7 @@ ambient_light_source = 2
 
 [node name="Root Scene" type="Node3D" unique_id=1029756400]
 script = ExtResource("1_docf2")
+ninoIsActivated = true
 
 [node name="payaso_fondo" parent="." unique_id=278437837 instance=ExtResource("2_sfakk")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
@@ -49,7 +51,7 @@ omni_range = 96.949
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1812014371]
 environment = SubResource("Environment_k0h2g")
 
-[node name="Finish" type="Node3D" parent="." unique_id=464161788]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, -32)
+[node name="Finish" parent="." unique_id=1309510957 instance=ExtResource("4_docf2")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 30, -31.461296)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
