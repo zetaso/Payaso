@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://iwj7ufkbqj0e" path="res://scripts/GameMaster.gd" id="1_docf2"]
 [ext_resource type="PackedScene" uid="uid://ro0e8tavmrkt" path="res://Assets/payaso_fondo.glb" id="2_sfakk"]
 [ext_resource type="PackedScene" uid="uid://raa60x5b6bqa" path="res://scenes/finish.tscn" id="4_docf2"]
+[ext_resource type="PackedScene" uid="uid://bv8pa1j0cet72" path="res://scenes/rope.tscn" id="4_imdew"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_3ain7"]
 
@@ -24,7 +25,16 @@ speed = 2.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1649378506]
 transform = Transform3D(0.5, 0, 0, 0, -1.4206202e-06, -0.5, 0, 32.5, -2.1855694e-08, 0, 24.25, 0)
+visible = false
 mesh = SubResource("CylinderMesh_3ain7")
+
+[node name="Rope" parent="." unique_id=56563793 node_paths=PackedStringArray("target") instance=ExtResource("4_imdew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 29.647305)
+spacing = 1.0
+target = NodePath("../Rope Target")
+
+[node name="Rope Target" type="Node3D" parent="." unique_id=2089608005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, -30.06462)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1516668749]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 51.564587, 1)

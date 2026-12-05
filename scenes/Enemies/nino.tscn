@@ -1,41 +1,49 @@
 [gd_scene format=3 uid="uid://cmar8diaxxahf"]
 
 [ext_resource type="Script" uid="uid://du2w24ashbnc6" path="res://scripts/Enemies/nino.gd" id="1_gamqc"]
-[ext_resource type="Texture2D" uid="uid://dxiiw5n600kfg" path="res://Assets/nino.png" id="1_kyf2o"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gamqc"]
-atlas = ExtResource("1_kyf2o")
-region = Rect2(0, 0, 120, 247)
+[ext_resource type="Texture2D" uid="uid://0mlf3mmk1gi0" path="res://Assets/nino_aligned.png" id="2_gamqc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uiqy2"]
-atlas = ExtResource("1_kyf2o")
-region = Rect2(435, 0, 180, 245)
+atlas = ExtResource("2_gamqc")
+region = Rect2(0, 0, 256, 336)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wvev7"]
-atlas = ExtResource("1_kyf2o")
-region = Rect2(129, 0, 175, 246)
+atlas = ExtResource("2_gamqc")
+region = Rect2(2048, 0, 256, 336)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_urc1c"]
-atlas = ExtResource("1_kyf2o")
-region = Rect2(0, 0, 120, 246)
+atlas = ExtResource("2_gamqc")
+region = Rect2(256, 0, 256, 336)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8kxqi"]
-atlas = ExtResource("1_kyf2o")
-region = Rect2(307, 0, 120, 247)
+atlas = ExtResource("2_gamqc")
+region = Rect2(512, 0, 256, 336)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jacra"]
-atlas = ExtResource("1_kyf2o")
-region = Rect2(618, 0, 166, 303)
+atlas = ExtResource("2_gamqc")
+region = Rect2(768, 0, 256, 336)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bdvke"]
-atlas = ExtResource("1_kyf2o")
-region = Rect2(784, 0, 166, 303)
+atlas = ExtResource("2_gamqc")
+region = Rect2(1024, 0, 256, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_540wq"]
+atlas = ExtResource("2_gamqc")
+region = Rect2(1280, 0, 256, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_137cv"]
+atlas = ExtResource("2_gamqc")
+region = Rect2(1536, 0, 256, 336)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aarew"]
+atlas = ExtResource("2_gamqc")
+region = Rect2(1792, 0, 256, 336)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_k0h2g"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_gamqc")
+"texture": SubResource("AtlasTexture_uiqy2")
 }],
 "loop": 1,
 "name": &"Idle",
@@ -43,31 +51,25 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_uiqy2")
-}, {
-"duration": 0.5,
 "texture": SubResource("AtlasTexture_wvev7")
+}],
+"loop": 0,
+"name": &"Nevermind",
+"speed": 12.0
 }, {
+"frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_urc1c")
 }],
 "loop": 0,
-"name": &"Nevermind",
+"name": &"Smile",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8kxqi")
 }],
-"loop": 1,
-"name": &"Smile",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_uiqy2")
-}],
-"loop": 1,
+"loop": 0,
 "name": &"Smile_scissor",
 "speed": 5.0
 }, {
@@ -75,37 +77,49 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jacra")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"about_to_do_a_funi",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bdvke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_540wq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_137cv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aarew")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"did_the_funi",
-"speed": 5.0
+"speed": 12.0
 }]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_k0h2g"]
-size = Vector3(2.0202026, 2.603794, 2.019043)
+size = Vector3(2.0202026, 2.3082447, 2.019043)
 
 [node name="Nino" type="Node3D" unique_id=1163113534]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 script = ExtResource("1_gamqc")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1231779072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.50066155, 0)
 billboard = 1
+no_depth_test = true
 render_priority = 1
 sprite_frames = SubResource("SpriteFrames_k0h2g")
-animation = &"Nevermind"
+animation = &"did_the_funi"
 
 [node name="Timer" type="Timer" parent="." unique_id=1123660394]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1053800468]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1372398128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1477747, 0)
 shape = SubResource("BoxShape3D_k0h2g")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
