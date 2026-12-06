@@ -8,6 +8,9 @@ extends Node3D
 var rotate: Vector3 = Vector3.ZERO
 var canMove: bool = true
 
+@onready var rope_below: Node3D = $"../Rope Below"
+@onready var rope: Node3D = $"../Rope"
+
 func _ready() -> void:
 	GlobalSignals.resolved_failed.connect(_on_resolved_failed)
 	GlobalSignals.resolved_pai.connect(_on_resolved_pai)
@@ -29,8 +32,21 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("look_right"):
 		rotate.y -= deg_to_rad(90)
 	
+	if Input.is_action_just_pressed("look_up"):
+		rotate.x += deg_to_rad(90)
+	
+	if Input.is_action_just_pressed("look_down"):
+		rotate.x -= deg_to_rad(90)
+	
 	rotation = lerp(rotation, rotate, 0.3)
 	position += velocity * delta
+	
+	if (rotation.x < deg_to_rad(-45)):
+		rope_below.visible = true
+		rope.visible = false
+	else:
+		rope_below.visible = false
+		rope.visible = true
 
 func take_damage(dmg: int) -> void:
 	health -= dmg

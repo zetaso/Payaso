@@ -1,23 +1,25 @@
 [gd_scene format=3 uid="uid://bm5jukabyb78s"]
 
 [ext_resource type="Script" uid="uid://bia1tkya4o3x4" path="res://scripts/Enemies/pai.gd" id="1_2io8w"]
-[ext_resource type="Texture2D" uid="uid://kfhm6cwm1tcl" path="res://Assets/pai.png" id="2_xfep1"]
+[ext_resource type="Texture2D" uid="uid://bfjwy8gh1782g" path="res://Assets/cake.png" id="2_2io8w"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_k0h2g"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_2io8w"]
 
 [node name="pai" type="Node3D" unique_id=734206940]
 script = ExtResource("1_2io8w")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=390632134]
+pixel_size = 0.03
 billboard = 1
+texture_filter = 0
 render_priority = 2
-texture = ExtResource("2_xfep1")
+texture = ExtResource("2_2io8w")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1095806045]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=796551625]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
-shape = SubResource("BoxShape3D_k0h2g")
+transform = Transform3D(4.5, 0, 0, 0, 4.5, 0, 0, 0, 4.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_2io8w")
 
 [connection signal="mouse_entered" from="Area3D" to="." method="_on_area_3d_mouse_entered"]
 [connection signal="mouse_exited" from="Area3D" to="." method="_on_area_3d_mouse_exited"]

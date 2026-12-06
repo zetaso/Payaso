@@ -31,7 +31,7 @@ func _ready() -> void:
 		#spawn nino
 		var ninoInstance = nino.instantiate()
 		add_child(ninoInstance)
-		ninoInstance.position = Vector3(0,29,30)
+		ninoInstance.position = Vector3(0,24.8,30)
 	timer.start(spawn_interval)
 
 #Signal, se triggerea cada vez que el timer de la escena llega a su wait time.

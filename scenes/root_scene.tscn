@@ -12,12 +12,15 @@
 background_mode = 2
 ambient_light_source = 2
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_imdew"]
+load_path = "res://.godot/imported/down_rope.png-bd35d071b4ef5545998575c7f37ee658.s3tc.ctex"
+
 [node name="Root Scene" type="Node3D" unique_id=1029756400]
 script = ExtResource("1_docf2")
 ninoIsActivated = true
 
 [node name="payaso_fondo" parent="." unique_id=278437837 instance=ExtResource("2_sfakk")]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.037172318, 0.06594658, -0.002207756)
 
 [node name="Player" parent="." unique_id=1280943325 instance=ExtResource("1_cgud6")]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 30, 32)
@@ -30,7 +33,7 @@ mesh = SubResource("CylinderMesh_3ain7")
 
 [node name="Rope" parent="." unique_id=56563793 node_paths=PackedStringArray("target") instance=ExtResource("4_imdew")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 29.647305)
-spacing = 1.0
+spacing = 1.8
 target = NodePath("../Rope Target")
 
 [node name="Rope Target" type="Node3D" parent="." unique_id=2089608005]
@@ -63,5 +66,113 @@ environment = SubResource("Environment_k0h2g")
 
 [node name="Finish" parent="." unique_id=1309510957 instance=ExtResource("4_docf2")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 30, -31.461296)
+
+[node name="Rope Below" type="Node3D" parent="." unique_id=67562931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 0)
+
+[node name="Sprite3D15" type="Sprite3D" parent="Rope Below" unique_id=383519527]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -28.539)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D14" type="Sprite3D" parent="Rope Below" unique_id=71637677]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -24.462)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D13" type="Sprite3D" parent="Rope Below" unique_id=995734077]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -20.385)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D12" type="Sprite3D" parent="Rope Below" unique_id=948162715]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -16.308)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D11" type="Sprite3D" parent="Rope Below" unique_id=1647724075]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -12.231)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D10" type="Sprite3D" parent="Rope Below" unique_id=553945820]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -8.154)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D9" type="Sprite3D" parent="Rope Below" unique_id=1377924218]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -4.077)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D" type="Sprite3D" parent="Rope Below" unique_id=614720806]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Rope Below" unique_id=749165324]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -1.7820621e-07, 4.076883)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D3" type="Sprite3D" parent="Rope Below" unique_id=1607902084]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 8.154)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D5" type="Sprite3D" parent="Rope Below" unique_id=1747376507]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 12.231)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D4" type="Sprite3D" parent="Rope Below" unique_id=806375454]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 16.308)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D6" type="Sprite3D" parent="Rope Below" unique_id=1582413485]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 20.385)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D7" type="Sprite3D" parent="Rope Below" unique_id=1100452752]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 24.462)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Sprite3D8" type="Sprite3D" parent="Rope Below" unique_id=1910652959]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 28.539)
+pixel_size = 0.03
+texture_filter = 0
+render_priority = 1
+texture = SubResource("CompressedTexture2D_imdew")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

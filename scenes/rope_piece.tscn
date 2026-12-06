@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://4d7b67mxw7ca" path="res://Assets/rope_piece.png" id="1_xa2hg"]
 
 [node name="Rope Piece" type="Sprite3D" unique_id=1300116232]
-pixel_size = 0.02
+pixel_size = 0.03
 billboard = 1
 texture_filter = 0
 render_priority = 1
