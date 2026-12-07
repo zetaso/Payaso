@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var prepTimer = $PrepareAttack #Puesto como "oneshot" en su propiedad, para que no se dispare de nuevo
 @onready var emergencyTimer = $EmergencyTimer #"oneshot" tambien
+@onready var animations = $AnimatedSprite3D
 @onready var pai = preload("res://scenes/Enemies/pai.tscn")
 @export var prepTime:float = 3.0
 @export var maxTimeAlive:float = 5.0
@@ -10,12 +11,14 @@ extends Node3D
 
 
 func _ready() -> void:
+	animations.play("before_pai")
 	if !never_kill_yourself:
 		prepTimer.start(prepTime) 
 
 
 func _DoAttack() -> void:
 	print("Toma pastelaso jijijija")
+	animations.play("after_pai")
 	var paidelimon = pai.instantiate()
 	paidelimon.speed = projectileSpeed
 	add_child(paidelimon)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bv8pa1j0cet72"]
 
-[ext_resource type="Script" uid="uid://ci31fyh72665e" path="res://scenes/rope.gd" id="1_ghbyf"]
+[ext_resource type="Script" uid="uid://ci31fyh72665e" path="res://scripts/rope.gd" id="1_ghbyf"]
 
 [node name="Rope" type="Node3D" unique_id=56563793]
 script = ExtResource("1_ghbyf")

@@ -58,7 +58,7 @@ func _on_timer_timeout() -> void:
 		states.doing_funi: #si nino llega a este punto, ya es game over
 			currentState = states.did_funi
 			animatedsprite.play("did_the_funi")
-			timer.start(1)
+			timer.start(0.1)
 			
 		states.did_funi:
 			print("Nino: JUGADOR TROLIADO, GAME OVER")
