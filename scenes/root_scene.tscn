@@ -3,12 +3,18 @@
 [ext_resource type="PackedScene" uid="uid://dtc61v84diq82" path="res://scenes/player.tscn" id="1_cgud6"]
 [ext_resource type="Script" uid="uid://iwj7ufkbqj0e" path="res://scripts/GameMaster.gd" id="1_docf2"]
 [ext_resource type="PackedScene" uid="uid://ro0e8tavmrkt" path="res://Assets/payaso_fondo.glb" id="2_sfakk"]
+[ext_resource type="Script" uid="uid://cojydia3m0sva" path="res://scripts/handles.gd" id="3_2pprb"]
+[ext_resource type="Texture2D" uid="uid://6nh6jt1eec87" path="res://Assets/ui_handle_bg.png" id="3_epl2j"]
+[ext_resource type="Texture2D" uid="uid://dww8qialc5gj4" path="res://Assets/ui_handle_arrow.png" id="4_2pprb"]
 [ext_resource type="PackedScene" uid="uid://raa60x5b6bqa" path="res://scenes/finish.tscn" id="4_docf2"]
 [ext_resource type="PackedScene" uid="uid://bv8pa1j0cet72" path="res://scenes/rope.tscn" id="4_imdew"]
-[ext_resource type="Texture2D" uid="uid://dgkfp3ewlpiuu" path="res://Assets/heartfull.png" id="6_ed5s8"]
 [ext_resource type="Script" uid="uid://crpg6jhiq5vjb" path="res://scripts/UI.gd" id="6_epl2j"]
-[ext_resource type="Texture2D" uid="uid://drdige5wi5n5o" path="res://Assets/heartempty.png" id="7_epl2j"]
-[ext_resource type="PackedScene" uid="uid://7teickbauyfu" path="res://scenes/UI/heart.tscn" id="9_2pprb"]
+[ext_resource type="PackedScene" uid="uid://c2ilu88cujo0g" path="res://scenes/Enemies/cannon.tscn" id="10_2pprb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jqwh"]
+bg_color = Color(0, 0, 0, 0.23921569)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cyipa"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_3ain7"]
 
@@ -19,19 +25,204 @@ ambient_light_source = 2
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_imdew"]
 load_path = "res://.godot/imported/down_rope.png-bd35d071b4ef5545998575c7f37ee658.s3tc.ctex"
 
-[sub_resource type="AnimatedTexture" id="AnimatedTexture_6jqwh"]
-frames = 2
-pause = true
-frame_0/texture = ExtResource("6_ed5s8")
-frame_1/texture = ExtResource("7_epl2j")
-frame_1/duration = 1.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jqwh"]
-bg_color = Color(0, 0, 0, 0.23921569)
-
 [node name="Root Scene" type="Node3D" unique_id=1029756400]
 script = ExtResource("1_docf2")
-ninoIsActivated = true
+
+[node name="Control" type="Control" parent="." unique_id=93540575]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("6_epl2j")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=686586351]
+layout_mode = 0
+offset_right = 69.0
+offset_bottom = 64.0
+
+[node name="Panel" type="Panel" parent="Control" unique_id=133229264]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6jqwh")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/Panel" unique_id=1091642333]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -122.0
+offset_top = -39.0
+offset_right = 92.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Payaseaste"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Handles" type="Panel" parent="Control" unique_id=917388554]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxEmpty_cyipa")
+script = ExtResource("3_2pprb")
+
+[node name="LeftHandle" type="NinePatchRect" parent="Control/Handles" unique_id=1901343116]
+modulate = Color(1, 1, 1, 0.2509804)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 100.0
+offset_right = 64.0
+offset_bottom = -100.0
+grow_vertical = 2
+texture = ExtResource("3_epl2j")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 9
+patch_margin_top = 9
+patch_margin_right = 9
+patch_margin_bottom = 9
+
+[node name="TextureRect" type="TextureRect" parent="Control/Handles/LeftHandle" unique_id=1190338553]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_2pprb")
+flip_h = true
+
+[node name="RightHandle" type="NinePatchRect" parent="Control/Handles" unique_id=1917690299]
+modulate = Color(1, 1, 1, 0.2509804)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = 100.0
+offset_right = -18.0
+offset_bottom = -100.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("3_epl2j")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 9
+patch_margin_top = 9
+patch_margin_right = 9
+patch_margin_bottom = 9
+
+[node name="TextureRect" type="TextureRect" parent="Control/Handles/RightHandle" unique_id=1826224322]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_2pprb")
+
+[node name="DownHandle" type="NinePatchRect" parent="Control/Handles" unique_id=276637537]
+modulate = Color(1, 1, 1, 0.2509804)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 300.0
+offset_top = -66.0
+offset_right = -300.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("3_epl2j")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 9
+patch_margin_top = 9
+patch_margin_right = 9
+patch_margin_bottom = 9
+
+[node name="TextureRect" type="TextureRect" parent="Control/Handles/DownHandle" unique_id=1590430382]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = -24.0
+offset_right = 72.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.5707964
+texture = ExtResource("4_2pprb")
+
+[node name="UpHandle" type="NinePatchRect" parent="Control/Handles" unique_id=133969170]
+modulate = Color(1, 1, 1, 0.2509804)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 300.0
+offset_top = 16.0
+offset_right = -300.0
+offset_bottom = 64.0
+grow_horizontal = 2
+texture = ExtResource("3_epl2j")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 9
+patch_margin_top = 9
+patch_margin_right = 9
+patch_margin_bottom = 9
+
+[node name="TextureRect" type="TextureRect" parent="Control/Handles/UpHandle" unique_id=710158098]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = 24.0
+offset_right = 24.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 4.712389
+texture = ExtResource("4_2pprb")
 
 [node name="payaso_fondo" parent="." unique_id=278437837 instance=ExtResource("2_sfakk")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.037172318, 0.06594658, -0.002207756)
@@ -193,60 +384,7 @@ texture_filter = 0
 render_priority = 1
 texture = SubResource("CompressedTexture2D_imdew")
 
-[node name="Control" type="Control" parent="." unique_id=93540575]
-texture_filter = 1
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("6_epl2j")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=686586351]
-layout_mode = 0
-offset_right = 69.0
-offset_bottom = 64.0
-
-[node name="TextureRect" type="TextureRect" parent="Control/HBoxContainer" unique_id=1633149800]
-visible = false
-layout_mode = 2
-texture = SubResource("AnimatedTexture_6jqwh")
-
-[node name="AnimatedSprite2D" parent="Control/HBoxContainer" unique_id=1044152127 instance=ExtResource("9_2pprb")]
-visible = false
-position = Vector2(35, 31)
-
-[node name="Panel" type="Panel" parent="Control" unique_id=133229264]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6jqwh")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Control/Panel" unique_id=1091642333]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -85.0
-offset_top = -39.0
-offset_right = 55.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 32
-theme_override_font_sizes/bold_font_size = 32
-theme_override_font_sizes/bold_italics_font_size = 32
-theme_override_font_sizes/italics_font_size = 32
-theme_override_font_sizes/mono_font_size = 32
-text = "Gei Over"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Node3D" parent="." unique_id=1293275222 instance=ExtResource("10_2pprb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3.248044, -33)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

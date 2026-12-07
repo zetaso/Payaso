@@ -6,7 +6,8 @@ extends Node3D
 @export var speed: float = 0.0
 @export var health: int = 3
 
-var rotate: Vector3 = Vector3.ZERO
+var facing_direction: Vector3 = Vector3.FORWARD
+var lerped_forward: Vector3 = Vector3.FORWARD
 
 var initial_exhaustion: float = 3
 var default_exhaustion: float = 1
@@ -43,7 +44,7 @@ func _process(delta: float) -> void:
 	
 	var camera_target_rot = Vector3.RIGHT * view_bobbing_rot_scale.x * sin(view_bobbing_rot_speed.x * time_elapsed)
 	camera_target_rot += Vector3.UP * view_bobbing_rot_scale.y * sin(view_bobbing_rot_speed.y * time_elapsed)
-		
+	
 	if looking_forward and exhaustion_left <= 0:
 		velocity += Vector3.FORWARD * speed
 		camera.position = lerp(camera.position, camera_target_pos, 0.01)
@@ -57,21 +58,29 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("look_left"):
 		interrupt()
-		rotate.y += deg_to_rad(90)
+		facing_direction = facing_direction.rotated(Vector3.RIGHT, -rotation.x)
+		facing_direction = facing_direction.rotated(Vector3.UP, deg_to_rad(90))
 	
 	if Input.is_action_just_pressed("look_right"):
 		interrupt()
-		rotate.y -= deg_to_rad(90)
+		facing_direction = facing_direction.rotated(Vector3.RIGHT, -rotation.x)
+		facing_direction = facing_direction.rotated(Vector3.UP, deg_to_rad(-90))
 	
-	if Input.is_action_just_pressed("look_up") and rotate.x <= deg_to_rad(45):
-		interrupt()
-		rotate.x += deg_to_rad(90)
-	
-	if Input.is_action_just_pressed("look_down") and rotate.x >= deg_to_rad(-45):
-		interrupt()
-		rotate.x -= deg_to_rad(90)
-	
-	rotation = lerp(rotation, rotate, 0.3)
+	if rotation.y == deg_to_rad(90) or rotation.y == deg_to_rad(-90):
+		# disable buttons
+		pass
+	else:
+		var right_axis = Vector3.RIGHT if abs(rad_to_deg(rotation.y)) < 45 else Vector3.LEFT
+		if Input.is_action_just_pressed("look_up") and rotation.x <= deg_to_rad(45):
+			interrupt()
+			facing_direction = facing_direction.rotated(right_axis, deg_to_rad(89))
+		
+		if Input.is_action_just_pressed("look_down") and rotation.x >= deg_to_rad(-45):
+			interrupt()
+			facing_direction = facing_direction.rotated(right_axis, deg_to_rad(-89))
+	 
+	lerped_forward = lerp(lerped_forward, facing_direction, 0.3)
+	look_at(position + lerped_forward)
 	position += velocity * delta
 	
 	if (rotation.x < deg_to_rad(-45)):

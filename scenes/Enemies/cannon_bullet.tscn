@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c35yfwbajct7b"]
+
+[ext_resource type="Texture2D" uid="uid://bh1ry8p8yib1x" path="res://Assets/cannon.png" id="1_gf47g"]
+[ext_resource type="Script" uid="uid://bhw0sdjnb4qoa" path="res://scripts/Enemies/cannon_bullet.gd" id="1_pit5s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pit5s"]
+atlas = ExtResource("1_gf47g")
+region = Rect2(3516, 0, 293, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rmts"]
+atlas = ExtResource("1_gf47g")
+region = Rect2(3809, 0, 293, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_recmy"]
+atlas = ExtResource("1_gf47g")
+region = Rect2(4102, 0, 293, 240)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ain7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pit5s")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rmts")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_recmy")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 12.0
+}]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3ain7"]
+radius = 2.5
+
+[node name="CannonBullet" type="Node3D" unique_id=2081623388]
+script = ExtResource("1_pit5s")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1354113323]
+pixel_size = 0.03
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_3ain7")
+animation = &"fly"
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1376926127]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1481949303]
+shape = SubResource("SphereShape3D_3ain7")

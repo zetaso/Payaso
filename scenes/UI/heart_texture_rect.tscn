@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://m8gpqgg041c4"]
+
+[ext_resource type="Texture2D" uid="uid://dgkfp3ewlpiuu" path="res://Assets/heartfull.png" id="1_pvhl1"]
+[ext_resource type="Script" uid="uid://dwg6e5ikrungr" path="res://scripts/heart_texture_rect.gd" id="1_qqvds"]
+[ext_resource type="Texture2D" uid="uid://drdige5wi5n5o" path="res://Assets/heartempty.png" id="2_qqvds"]
+
+[node name="Control" type="Control" unique_id=1538589098]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_qqvds")
+
+[node name="HeartTextureRect" type="TextureRect" parent="." unique_id=1287875722]
+layout_mode = 0
+texture = ExtResource("1_pvhl1")
+
+[node name="HeartTextureRect2" type="TextureRect" parent="." unique_id=1692221975]
+visible = false
+layout_mode = 0
+texture = ExtResource("2_qqvds")
