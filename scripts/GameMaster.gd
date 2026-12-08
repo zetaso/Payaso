@@ -5,7 +5,8 @@ extends Node3D
 @onready var ui = $Control
 
 @onready var thrower_enemy = preload("res://scenes/Enemies/thrower_enemy.tscn")
-@onready var nino = preload("res://scenes/Enemies/nino.tscn")
+const nino_enemy = preload("uid://cmar8diaxxahf")
+
 @export var enemy_queue = []
 @export var game_seed: int = -1
 @export var spawn_interval: float = 3.0
@@ -15,12 +16,13 @@ extends Node3D
 #El limite es 20, mientras mas alto, mas probabilidad hay de que aparezcan.
 #Para que un tipo de enemigo especifico no aparezca, ponele su AI value en un -1
 
-@export var AI_Thrower: int = 5
-@export var ninoIsActivated: bool = false
+@export var thrower_prob: float = 0.2
+@export var kid_trigger_prob: float = 0.25
+@export var kid_spawn_prob: float = 0.1
+var nino = null
 
 var currentEnemyQuantity = 0
 var RNG = GlobalSignals.RNG
-
 
 func _ready() -> void:
 	GlobalSignals.enemy_dead.connect(_on_enemy_dead)
@@ -30,17 +32,23 @@ func _ready() -> void:
 		RNG.seed = self.game_seed
 	print("Seed de la partida: " + str(RNG.seed))
 	
-	if ninoIsActivated:
-		#spawn nino
-		var ninoInstance = nino.instantiate()
-		add_child(ninoInstance)
-		ninoInstance.position = Vector3(0,24.8,30)
 	timer.start(spawn_interval)
 
 #Signal, se triggerea cada vez que el timer de la escena llega a su wait time.
 func _on_timer_timeout() -> void:
+	var value = RNG.randf()
+	
 	if currentEnemyQuantity < maxEnemyQuantity:
-		if RNG.randi_range(0,20) <= AI_Thrower:
+		
+		if value <= kid_spawn_prob and nino == null:
+			nino = nino_enemy.instantiate()
+			nino.position = Vector3(0, 24.8, 30.0)
+			add_child(nino)
+			print("Niño spawneado")
+			return
+		value -= kid_spawn_prob
+		
+		if value <= thrower_prob:
 			var thrower = thrower_enemy.instantiate() #SPAWNEA UN MALARDO
 			add_child(thrower)
 			
@@ -52,12 +60,19 @@ func _on_timer_timeout() -> void:
 			enemy_queue.append(thrower)
 			currentEnemyQuantity += 1
 			print("Lanzador spawneado")
-		else: #<- Debug
-			print("No spawnie nada")
+			return
+		value -= thrower_prob
+		
+		if value <= kid_trigger_prob:
+			print("Niño triggered")
+			return
+		value -= kid_trigger_prob
+		
+		print("No spawnie nada")
 		#timer.start(spawn_interval) #<- empieza el timer de nuevo
 
 func _on_enemy_dead():
 	currentEnemyQuantity -= 1
 
 func _on_finish_reached():
-	print("El jugador GANA")
+	print("el jugador gana")

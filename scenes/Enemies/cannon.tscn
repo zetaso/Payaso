@@ -3,6 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://bh1ry8p8yib1x" path="res://Assets/cannon.png" id="1_7ombq"]
 [ext_resource type="Script" uid="uid://c34i0ge554k6w" path="res://scripts/Enemies/cannon.gd" id="1_dw4db"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3gbw"]
+atlas = ExtResource("1_7ombq")
+region = Rect2(2051, 0, 293, 240)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ufovt"]
 atlas = ExtResource("1_7ombq")
 region = Rect2(2930, 0, 293, 240)
@@ -10,10 +14,6 @@ region = Rect2(2930, 0, 293, 240)
 [sub_resource type="AtlasTexture" id="AtlasTexture_4evx8"]
 atlas = ExtResource("1_7ombq")
 region = Rect2(3223, 0, 293, 240)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ha1et"]
-atlas = ExtResource("1_7ombq")
-region = Rect2(0, 0, 293, 240)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dw4db"]
 atlas = ExtResource("1_7ombq")
@@ -31,6 +31,14 @@ region = Rect2(1465, 0, 293, 240)
 atlas = ExtResource("1_7ombq")
 region = Rect2(1758, 0, 293, 240)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kwoo"]
+atlas = ExtResource("1_7ombq")
+region = Rect2(879, 0, 293, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5kho"]
+atlas = ExtResource("1_7ombq")
+region = Rect2(1172, 0, 293, 240)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_gdg5e"]
 atlas = ExtResource("1_7ombq")
 region = Rect2(0, 0, 293, 240)
@@ -43,32 +51,25 @@ region = Rect2(2344, 0, 293, 240)
 atlas = ExtResource("1_7ombq")
 region = Rect2(2637, 0, 293, 240)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d3gbw"]
-atlas = ExtResource("1_7ombq")
-region = Rect2(2051, 0, 293, 240)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6kwoo"]
-atlas = ExtResource("1_7ombq")
-region = Rect2(879, 0, 293, 240)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_w5kho"]
-atlas = ExtResource("1_7ombq")
-region = Rect2(1172, 0, 293, 240)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_3ain7"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3gbw")
+}],
+"loop": 0,
+"name": &"blink",
+"speed": 12.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ufovt")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4evx8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ha1et")
 }],
 "loop": 0,
-"name": &"explosion",
+"name": &"explode",
 "speed": 12.0
 }, {
 "frames": [{
@@ -79,7 +80,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_bs5xo")
 }],
 "loop": 0,
-"name": &"first hand",
+"name": &"first",
 "speed": 12.0
 }, {
 "frames": [{
@@ -95,10 +96,21 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_6kwoo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5kho")
+}],
+"loop": 0,
+"name": &"second",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_gdg5e")
 }],
 "loop": 0,
-"name": &"idle",
+"name": &"slept",
 "speed": 12.0
 }, {
 "frames": [{
@@ -109,31 +121,13 @@ animations = [{
 "texture": SubResource("AtlasTexture_7qcki")
 }],
 "loop": 1,
-"name": &"loop",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d3gbw")
-}],
-"loop": 0,
-"name": &"out",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6kwoo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_w5kho")
-}],
-"loop": 0,
-"name": &"second hand",
+"name": &"spark",
 "speed": 12.0
 }]
 
 [node name="Node3D" type="Node3D" unique_id=1293275222]
 script = ExtResource("1_dw4db")
+times = Array[Vector2i]([Vector2i(6, 8), Vector2i(4, 6), Vector2i(3, 5), Vector2i(2, 4), Vector2i(0, 0), Vector2i(2, 3), Vector2i(0, 0)])
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1606398812]
 pixel_size = 0.03
@@ -141,6 +135,9 @@ billboard = 1
 texture_filter = 0
 render_priority = 1
 sprite_frames = SubResource("SpriteFrames_3ain7")
-animation = &"explosion"
-frame = 2
-frame_progress = 1.0
+animation = &"spark"
+frame_progress = 0.08313575
+
+[node name="Timer" type="Timer" parent="." unique_id=2000457850]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

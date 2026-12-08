@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://clq7lpgl8as7k"]
+
+[ext_resource type="Texture2D" uid="uid://c0p1b18keelw8" path="res://Assets/rat_cut.png" id="1_0byc5"]
+[ext_resource type="Script" uid="uid://cigyotivjufkc" path="res://scripts/Enemies/rat_cut.gd" id="1_l0i6p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0i6p"]
+atlas = ExtResource("1_0byc5")
+region = Rect2(0, 0, 189, 124)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6d5p"]
+atlas = ExtResource("1_0byc5")
+region = Rect2(189, 0, 189, 124)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ain7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0i6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6d5p")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3ain7"]
+radius = 1.5
+
+[node name="RatCut" type="Node3D" unique_id=1689082931]
+script = ExtResource("1_l0i6p")
+cutting_time = 6.0
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1309217759]
+offset = Vector2(-32, 0)
+pixel_size = 0.03
+billboard = 1
+texture_filter = 0
+render_priority = 1
+sprite_frames = SubResource("SpriteFrames_3ain7")
+autoplay = "default"
+frame_progress = 0.3395174
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1775856817]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1077353599]
+shape = SubResource("SphereShape3D_3ain7")
+
+[node name="Timer" type="Timer" parent="." unique_id=1993680112]
+
+[connection signal="mouse_entered" from="Area3D" to="." method="_on_area_3d_mouse_entered"]
+[connection signal="mouse_exited" from="Area3D" to="." method="_on_area_3d_mouse_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

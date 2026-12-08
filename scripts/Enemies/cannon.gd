@@ -1,25 +1,67 @@
 extends Node3D
 
-@export var speed: float = 0.0
-var dmg: int = 1
+@onready var timer = $Timer
+@onready var animated_sprite = $AnimatedSprite3D
+const CANNON_BULLET = preload("uid://c35yfwbajct7b")
 
-var destination: Vector3
-var isMouseInside: bool = false
+@export var times: Array[Vector2i] = []
+
+enum states {slept, first, second, head, blink, spark, explode}
+var current_state: states = states.slept
+var RNG = GlobalSignals.RNG
 
 func _ready() -> void:
-	destination = get_tree().current_scene.get_node("Player").global_position
+	current_state = states.slept
+	timer.start(RNG.randf_range(times[0].x, times[0].y))
+	print("slept")
+	animated_sprite.play("slept")
 
-func _process(delta: float) -> void:
-	global_position = global_position.move_toward(destination, speed * delta)
-	if global_position.is_equal_approx(destination):
-		GlobalSignals.resolved_failed.emit(dmg)
-		queue_free()
-	if Input.is_action_just_pressed("dispel_attack") && isMouseInside:
-		GlobalSignals.resolved_pai.emit()
-		queue_free()
-
-func _on_area_3d_mouse_entered() -> void:
-	isMouseInside = true
-
-func _on_area_3d_mouse_exited() -> void:
-	isMouseInside = false
+func _on_timer_timeout() -> void:
+	match current_state:
+		states.slept:
+			current_state = states.first
+			print("first")
+			animated_sprite.play("first")
+			timer.start(RNG.randf_range(times[1].x, times[1].y))
+			
+		states.first:
+			current_state = states.second
+			print("second")
+			animated_sprite.play("second")
+			timer.start(RNG.randf_range(times[2].x, times[2].y))
+			
+		states.second:
+			current_state = states.head
+			print("head")
+			animated_sprite.play("head")
+			timer.start(RNG.randf_range(times[3].x, times[3].y))
+			
+		states.head:
+			current_state = states.blink
+			print("blink")
+			animated_sprite.play("blink")
+			timer.start(1.0 / 12.0)
+			
+		states.blink:
+			current_state = states.spark
+			print("spark")
+			animated_sprite.play("spark")
+			timer.start(RNG.randf_range(times[5].x, times[5].y))
+			
+		states.spark:
+			current_state = states.explode
+			print("explode")
+			animated_sprite.play("explode")
+			var bullet = CANNON_BULLET.instantiate()
+			add_child(bullet)
+			timer.start(2.0 / 12.0)
+			
+		states.explode:
+			current_state = states.slept
+			print("slept")
+			animated_sprite.play("slept")
+			timer.start(RNG.randf_range(times[0].x, times[0].y))
+			
+		_:
+			print("something unexpected happen with cannon's state machine")
+			

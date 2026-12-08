@@ -1,5 +1,10 @@
 extends Panel
 
+@onready var left_handle: NinePatchRect = $LeftHandle
+@onready var right_handle: NinePatchRect = $RightHandle
+@onready var down_handle: NinePatchRect = $DownHandle
+@onready var up_handle: NinePatchRect = $UpHandle
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.

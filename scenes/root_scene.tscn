@@ -9,14 +9,12 @@
 [ext_resource type="PackedScene" uid="uid://raa60x5b6bqa" path="res://scenes/finish.tscn" id="4_docf2"]
 [ext_resource type="PackedScene" uid="uid://bv8pa1j0cet72" path="res://scenes/rope.tscn" id="4_imdew"]
 [ext_resource type="Script" uid="uid://crpg6jhiq5vjb" path="res://scripts/UI.gd" id="6_epl2j"]
-[ext_resource type="PackedScene" uid="uid://c2ilu88cujo0g" path="res://scenes/Enemies/cannon.tscn" id="10_2pprb"]
+[ext_resource type="PackedScene" uid="uid://cv6atlhwiah3m" path="res://scenes/Enemies/rat.tscn" id="11_pg1pp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jqwh"]
 bg_color = Color(0, 0, 0, 0.23921569)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cyipa"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_3ain7"]
 
 [sub_resource type="Environment" id="Environment_k0h2g"]
 background_mode = 2
@@ -93,9 +91,9 @@ layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_left = 16.0
-offset_top = 100.0
+offset_top = 250.0
 offset_right = 64.0
-offset_bottom = -100.0
+offset_bottom = -250.0
 grow_vertical = 2
 texture = ExtResource("3_epl2j")
 region_rect = Rect2(0, 0, 48, 48)
@@ -127,10 +125,10 @@ anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -66.0
-offset_top = 100.0
-offset_right = -18.0
-offset_bottom = -100.0
+offset_left = -64.0
+offset_top = 250.0
+offset_right = -16.0
+offset_bottom = -250.0
 grow_horizontal = 0
 grow_vertical = 2
 texture = ExtResource("3_epl2j")
@@ -162,10 +160,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 300.0
-offset_top = -66.0
-offset_right = -300.0
-offset_bottom = -18.0
+offset_left = 500.0
+offset_top = -64.0
+offset_right = -500.0
+offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 0
 texture = ExtResource("3_epl2j")
@@ -196,9 +194,9 @@ modulate = Color(1, 1, 1, 0.2509804)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 300.0
+offset_left = 500.0
 offset_top = 16.0
-offset_right = -300.0
+offset_right = -500.0
 offset_bottom = 64.0
 grow_horizontal = 2
 texture = ExtResource("3_epl2j")
@@ -228,17 +226,13 @@ texture = ExtResource("4_2pprb")
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.037172318, 0.06594658, -0.002207756)
 
 [node name="Player" parent="." unique_id=1280943325 instance=ExtResource("1_cgud6")]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 30, 32)
-speed = 2.0
-view_bobbing_scale = Vector2(0.25, 0.5)
+transform = Transform3D(1, 0, 0, 0, 0.98480767, 0.17364816, 0, -0.17364816, 0.98480767, 0, 30, 32)
+accel = 2.0
+health = 5
+view_bobbing_scale = Vector2(0.25, 0.25)
 view_bobbing_speed = Vector2(2, 4)
 view_bobbing_rot_scale = Vector2(0.05, 0.05)
 view_bobbing_rot_speed = Vector2(0.5, 0.724)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1649378506]
-transform = Transform3D(0.5, 0, 0, 0, -1.4206202e-06, -0.5, 0, 32.5, -2.1855694e-08, 0, 24.25, 0)
-visible = false
-mesh = SubResource("CylinderMesh_3ain7")
 
 [node name="Rope" parent="." unique_id=56563793 node_paths=PackedStringArray("target") instance=ExtResource("4_imdew")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 29.647305)
@@ -263,6 +257,7 @@ sky_mode = 1
 
 [node name="Timer" type="Timer" parent="." unique_id=1919955732]
 process_callback = 0
+wait_time = 2.0
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=362191282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 57.571407, 0)
@@ -278,6 +273,7 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 30, -31.461296)
 
 [node name="Rope Below" type="Node3D" parent="." unique_id=67562931]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24, 0)
+visible = false
 
 [node name="Sprite3D15" type="Sprite3D" parent="Rope Below" unique_id=383519527]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -28.539)
@@ -384,7 +380,7 @@ texture_filter = 0
 render_priority = 1
 texture = SubResource("CompressedTexture2D_imdew")
 
-[node name="Node3D" parent="." unique_id=1293275222 instance=ExtResource("10_2pprb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3.248044, -33)
+[node name="Rat" parent="." unique_id=90896121 instance=ExtResource("11_pg1pp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24.8, -31)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
