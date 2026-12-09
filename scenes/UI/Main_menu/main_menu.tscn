@@ -1,0 +1,286 @@
+[gd_scene format=3 uid="uid://bv2033m6d5a4x"]
+
+[ext_resource type="Script" uid="uid://nxcrcp5j0d46" path="res://scripts/Main_menu/main_menu.gd" id="1_fd0xn"]
+[ext_resource type="Texture2D" uid="uid://dtv578bjbhw55" path="res://Assets/pashashos-Sheet.png" id="1_ixwx7"]
+[ext_resource type="Texture2D" uid="uid://2o5845h7f3es" path="res://Assets/rat.png" id="2_fd0xn"]
+[ext_resource type="Texture2D" uid="uid://0mlf3mmk1gi0" path="res://Assets/nino_aligned.png" id="3_j0yvm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0h2g"]
+bg_color = Color(0.48032486, 0.03022184, 0.13067997, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0h2g"]
+atlas = ExtResource("1_ixwx7")
+region = Rect2(9, 53.5, 312, 276)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jqwh"]
+atlas = ExtResource("2_fd0xn")
+region = Rect2(104.5, 5, 92, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iismu"]
+atlas = ExtResource("3_j0yvm")
+region = Rect2(32.96051, 3.413025, 197.2102, 272.23587)
+
+[node name="MainMenu" type="Control" unique_id=1274389277]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fd0xn")
+
+[node name="main" type="Panel" parent="." unique_id=1690671644]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k0h2g")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="main" unique_id=194728169]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 307.0
+offset_right = 1211.0
+offset_bottom = 475.0
+theme_override_font_sizes/normal_font_size = 64
+text = "Payaso Juego"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="play" type="Button" parent="main" unique_id=733455157]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.42800003
+anchor_top = 0.61800003
+anchor_right = 0.58400005
+anchor_bottom = 0.693
+offset_left = 0.2399292
+offset_top = -0.44006348
+offset_right = 3.7198486
+offset_bottom = 3.5599976
+theme_override_font_sizes/font_size = 44
+text = "Jugar"
+
+[node name="exit" type="Button" parent="main" unique_id=1613673883]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.42800003
+anchor_top = 0.61800003
+anchor_right = 0.58400005
+anchor_bottom = 0.693
+offset_left = -0.7600708
+offset_top = 144.55994
+offset_right = 6.7198486
+offset_bottom = 145.56
+theme_override_font_sizes/font_size = 44
+text = "Exit"
+
+[node name="level_select" type="Panel" parent="." unique_id=1643644653]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k0h2g")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="level_select" unique_id=1550709119]
+layout_mode = 0
+offset_left = 756.0
+offset_top = 90.0
+offset_right = 1224.0
+offset_bottom = 267.0
+theme_override_font_sizes/normal_font_size = 64
+text = "Seleccionar nivel"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="level1" type="Button" parent="level_select" unique_id=1583203400]
+layout_mode = 0
+offset_left = 673.0
+offset_top = 301.0
+offset_right = 773.0
+offset_bottom = 401.0
+theme_override_font_sizes/font_size = 44
+text = "1"
+
+[node name="level2" type="Button" parent="level_select" unique_id=1633477707]
+layout_mode = 0
+offset_left = 908.0
+offset_top = 301.0
+offset_right = 1008.0
+offset_bottom = 401.0
+theme_override_font_sizes/font_size = 44
+text = "2"
+
+[node name="level3" type="Button" parent="level_select" unique_id=1675211792]
+layout_mode = 0
+offset_left = 1167.0
+offset_top = 301.0
+offset_right = 1267.0
+offset_bottom = 401.0
+theme_override_font_sizes/font_size = 44
+text = "3"
+
+[node name="custom" type="Button" parent="level_select" unique_id=933916179]
+layout_mode = 0
+offset_left = 736.0
+offset_top = 581.0
+offset_right = 1221.0
+offset_bottom = 681.0
+theme_override_font_sizes/font_size = 44
+text = "Nivel Personalizable"
+
+[node name="atras" type="Button" parent="level_select" unique_id=125157369]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 85.0
+offset_right = 399.0
+offset_bottom = 188.0
+theme_override_font_sizes/font_size = 44
+text = "Atras"
+
+[node name="custom_level" type="Panel" parent="." unique_id=348864333]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k0h2g")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="custom_level" unique_id=1261019900]
+layout_mode = 0
+offset_left = 756.0
+offset_top = 90.0
+offset_right = 1215.0
+offset_bottom = 281.0
+theme_override_font_sizes/normal_font_size = 64
+text = "Personalizar IA enemiga"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="paiaso_level" type="RichTextLabel" parent="custom_level" unique_id=521368388]
+layout_mode = 0
+offset_left = 438.0
+offset_top = 634.0
+offset_right = 540.0
+offset_bottom = 727.0
+theme_override_font_sizes/normal_font_size = 64
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="nino_level" type="RichTextLabel" parent="custom_level" unique_id=352460498]
+layout_mode = 0
+offset_left = 914.0
+offset_top = 634.0
+offset_right = 1011.0
+offset_bottom = 727.0
+theme_override_font_sizes/normal_font_size = 64
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="paiaso_down" type="Button" parent="custom_level" unique_id=957959849]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 630.0
+offset_right = 425.0
+offset_bottom = 730.0
+theme_override_font_sizes/font_size = 44
+text = "v"
+
+[node name="paiaso_up" type="Button" parent="custom_level" unique_id=630230758]
+layout_mode = 0
+offset_left = 551.0
+offset_top = 631.0
+offset_right = 651.0
+offset_bottom = 731.0
+theme_override_font_sizes/font_size = 44
+text = "^"
+
+[node name="nino_down" type="Button" parent="custom_level" unique_id=770966928]
+layout_mode = 0
+offset_left = 799.0
+offset_top = 631.0
+offset_right = 899.0
+offset_bottom = 731.0
+theme_override_font_sizes/font_size = 44
+text = "v"
+
+[node name="nino_up" type="Button" parent="custom_level" unique_id=1356279738]
+layout_mode = 0
+offset_left = 1026.0
+offset_top = 631.0
+offset_right = 1126.0
+offset_bottom = 731.0
+theme_override_font_sizes/font_size = 44
+text = "^"
+
+[node name="jugar" type="Button" parent="custom_level" unique_id=920656033]
+layout_mode = 0
+offset_left = 818.0
+offset_top = 820.0
+offset_right = 1115.0
+offset_bottom = 923.0
+theme_override_font_sizes/font_size = 44
+text = " JUGAR"
+
+[node name="paiaso" type="TextureRect" parent="custom_level" unique_id=1552951760]
+layout_mode = 0
+offset_left = 362.0
+offset_top = 351.0
+offset_right = 674.0
+offset_bottom = 627.0
+texture = SubResource("AtlasTexture_k0h2g")
+
+[node name="maus" type="TextureRect" parent="custom_level" unique_id=681289918]
+layout_mode = 0
+offset_left = 1277.0
+offset_top = 390.0
+offset_right = 1417.0
+offset_bottom = 600.0
+texture = SubResource("AtlasTexture_6jqwh")
+
+[node name="nino" type="TextureRect" parent="custom_level" unique_id=935168502]
+layout_mode = 0
+offset_left = 874.0
+offset_top = 353.0
+offset_right = 1071.0
+offset_bottom = 625.0
+texture = SubResource("AtlasTexture_iismu")
+
+[node name="CheckButton" type="CheckButton" parent="custom_level" unique_id=181911656]
+layout_mode = 1
+offset_left = 1247.0
+offset_top = 629.00006
+offset_right = 1291.0
+offset_bottom = 653.00006
+scale = Vector2(5, 5)
+theme_override_font_sizes/font_size = 44
+expand_icon = true
+
+[node name="atras" type="Button" parent="custom_level" unique_id=1496710940]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 85.0
+offset_right = 399.0
+offset_bottom = 188.0
+theme_override_font_sizes/font_size = 44
+text = "Atras"
+
+[connection signal="pressed" from="main/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="main/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="level_select/custom" to="." method="_on_custom_pressed"]
+[connection signal="pressed" from="level_select/atras" to="." method="_on_atrasLevel_pressed"]
+[connection signal="pressed" from="custom_level/paiaso_down" to="." method="_on_paiaso_down_pressed"]
+[connection signal="pressed" from="custom_level/paiaso_up" to="." method="_on_paiaso_up_pressed"]
+[connection signal="pressed" from="custom_level/nino_down" to="." method="_on_nino_down_pressed"]
+[connection signal="pressed" from="custom_level/nino_up" to="." method="_on_nino_up_pressed"]
+[connection signal="toggled" from="custom_level/CheckButton" to="." method="_on_check_button_toggled"]
+[connection signal="pressed" from="custom_level/atras" to="." method="_on_atrasCustom_pressed"]
