@@ -1,22 +1,29 @@
 [gd_scene format=3 uid="uid://m8gpqgg041c4"]
 
-[ext_resource type="Texture2D" uid="uid://dgkfp3ewlpiuu" path="res://Assets/heartfull.png" id="1_pvhl1"]
 [ext_resource type="Script" uid="uid://dwg6e5ikrungr" path="res://scripts/heart_texture_rect.gd" id="1_qqvds"]
-[ext_resource type="Texture2D" uid="uid://drdige5wi5n5o" path="res://Assets/heartempty.png" id="2_qqvds"]
+[ext_resource type="Texture2D" uid="uid://1f7h1fhk85td" path="res://Assets/heartsNUI.png" id="2_pvhl1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfo1d"]
+atlas = ExtResource("2_pvhl1")
+region = Rect2(211.17352, 108.50412, 172.61371, 141.22937)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqeor"]
+atlas = ExtResource("2_pvhl1")
+region = Rect2(809.74207, 99.653046, 185.50525, 148.55077)
 
 [node name="Control" type="Control" unique_id=1538589098]
-custom_minimum_size = Vector2(80, 0)
+custom_minimum_size = Vector2(170, 0)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 171.0
+offset_bottom = 142.0
 script = ExtResource("1_qqvds")
 
 [node name="HeartTextureRect" type="TextureRect" parent="." unique_id=1287875722]
 layout_mode = 0
-texture = ExtResource("1_pvhl1")
+texture = SubResource("AtlasTexture_nfo1d")
 
 [node name="HeartTextureRect2" type="TextureRect" parent="." unique_id=1692221975]
 visible = false
 layout_mode = 0
-texture = ExtResource("2_qqvds")
+texture = SubResource("AtlasTexture_mqeor")

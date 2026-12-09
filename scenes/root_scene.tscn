@@ -5,14 +5,18 @@
 [ext_resource type="PackedScene" uid="uid://ro0e8tavmrkt" path="res://Assets/payaso_fondo.glb" id="2_sfakk"]
 [ext_resource type="Script" uid="uid://cojydia3m0sva" path="res://scripts/handles.gd" id="3_2pprb"]
 [ext_resource type="Texture2D" uid="uid://6nh6jt1eec87" path="res://Assets/ui_handle_bg.png" id="3_epl2j"]
+[ext_resource type="Texture2D" uid="uid://b18nj1j86gku3" path="res://Assets/win.jpg" id="3_pg1pp"]
 [ext_resource type="Texture2D" uid="uid://dww8qialc5gj4" path="res://Assets/ui_handle_arrow.png" id="4_2pprb"]
 [ext_resource type="PackedScene" uid="uid://raa60x5b6bqa" path="res://scenes/finish.tscn" id="4_docf2"]
 [ext_resource type="PackedScene" uid="uid://bv8pa1j0cet72" path="res://scenes/rope.tscn" id="4_imdew"]
+[ext_resource type="Texture2D" uid="uid://b5jvplvxgdd04" path="res://Assets/gei_over.jpg" id="4_pg1pp"]
 [ext_resource type="Script" uid="uid://crpg6jhiq5vjb" path="res://scripts/UI.gd" id="6_epl2j"]
-[ext_resource type="PackedScene" uid="uid://cv6atlhwiah3m" path="res://scenes/Enemies/rat.tscn" id="11_pg1pp"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jqwh"]
-bg_color = Color(0, 0, 0, 0.23921569)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_epl2j"]
+texture = ExtResource("3_pg1pp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lra4j"]
+texture = ExtResource("4_pg1pp")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cyipa"]
 
@@ -25,6 +29,7 @@ load_path = "res://.godot/imported/down_rope.png-bd35d071b4ef5545998575c7f37ee65
 
 [node name="Root Scene" type="Node3D" unique_id=1029756400]
 script = ExtResource("1_docf2")
+spawn_maus = false
 
 [node name="Control" type="Control" parent="." unique_id=93540575]
 texture_filter = 1
@@ -39,10 +44,11 @@ script = ExtResource("6_epl2j")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=686586351]
 layout_mode = 0
-offset_right = 69.0
-offset_bottom = 64.0
+offset_right = 174.0
+offset_bottom = 138.0
+scale = Vector2(0.5, 0.5)
 
-[node name="Panel" type="Panel" parent="Control" unique_id=133229264]
+[node name="Win" type="Panel" parent="Control" unique_id=2029812951]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -50,29 +56,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6jqwh")
+theme_override_styles/panel = SubResource("StyleBoxTexture_epl2j")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Control/Panel" unique_id=1091642333]
+[node name="GameOver" type="Panel" parent="Control" unique_id=133229264]
+visible = false
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -122.0
-offset_top = -39.0
-offset_right = 92.0
-offset_bottom = 20.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 32
-theme_override_font_sizes/bold_font_size = 32
-theme_override_font_sizes/bold_italics_font_size = 32
-theme_override_font_sizes/italics_font_size = 32
-theme_override_font_sizes/mono_font_size = 32
-text = "Payaseaste"
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_lra4j")
 
 [node name="Handles" type="Panel" parent="Control" unique_id=917388554]
 layout_mode = 1
@@ -379,8 +373,5 @@ pixel_size = 0.03
 texture_filter = 0
 render_priority = 1
 texture = SubResource("CompressedTexture2D_imdew")
-
-[node name="Rat" parent="." unique_id=90896121 instance=ExtResource("11_pg1pp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24.8, -31)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

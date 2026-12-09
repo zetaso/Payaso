@@ -6,6 +6,7 @@ extends Node3D
 
 @onready var thrower_enemy = preload("res://scenes/Enemies/thrower_enemy.tscn")
 const nino_enemy = preload("uid://cmar8diaxxahf")
+@onready var maus = preload("res://scenes/Enemies/rat.tscn")
 
 @export var enemy_queue = []
 @export var game_seed: int = -1
@@ -19,6 +20,7 @@ const nino_enemy = preload("uid://cmar8diaxxahf")
 @export var thrower_prob: float = 0.2
 @export var kid_trigger_prob: float = 0.25
 @export var kid_spawn_prob: float = 0.1
+@export var spawn_maus = true
 var nino = null
 
 var currentEnemyQuantity = 0
@@ -31,7 +33,10 @@ func _ready() -> void:
 	if self.game_seed != -1:
 		RNG.seed = self.game_seed
 	print("Seed de la partida: " + str(RNG.seed))
-	
+	if spawn_maus:
+		var maus_instance = maus.instantiate()
+		add_child(maus_instance)
+		maus_instance.position = Vector3(0,24.8,-31.0)
 	timer.start(spawn_interval)
 
 #Signal, se triggerea cada vez que el timer de la escena llega a su wait time.
