@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://du2w24ashbnc6" path="res://scripts/Enemies/nino.gd" id="1_gamqc"]
 [ext_resource type="Texture2D" uid="uid://0mlf3mmk1gi0" path="res://Assets/nino_aligned.png" id="2_gamqc"]
+[ext_resource type="AudioStream" uid="uid://425cbfckxwgi" path="res://Assets/Audio/footlaugh.ogg" id="3_uiqy2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uiqy2"]
 atlas = ExtResource("2_gamqc")
@@ -122,6 +123,10 @@ animation = &"did_the_funi"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1372398128]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 shape = SubResource("BoxShape3D_k0h2g")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=479457899]
+stream = ExtResource("3_uiqy2")
+unit_size = 20.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="mouse_entered" from="Area3D" to="." method="_on_area_3d_mouse_entered"]

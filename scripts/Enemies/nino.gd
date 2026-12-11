@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var timer = $Timer
 @onready var animated_sprite = $AnimatedSprite3D
+@onready var laugh = $AudioStreamPlayer3D
 
 @export var idle_to_smile: int 
 @export var smile_to_scissor: int 
@@ -23,6 +24,7 @@ func _ready() -> void:
 	current_state = states.idle
 	timer.start(idle_to_smile)
 	animated_sprite.play("Idle")
+	laugh.play()
 	
 func _process(_delta: float) -> void:
 
