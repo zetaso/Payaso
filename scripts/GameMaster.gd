@@ -16,7 +16,7 @@ const nino_enemy = preload("uid://cmar8diaxxahf")
 #pero como estos se intancian y destruyen constantemente preferí manejarlo por acá
 #El limite es 20, mientras mas alto, mas probabilidad hay de que aparezcan.
 #Para que un tipo de enemigo especifico no aparezca, ponele su AI value en un -1
-
+@export var use_globals = false #<- Debug, se usaran los campos en globals en vez de los seteados aqui
 @export var thrower_prob: float = 0.2
 @export var kid_trigger_prob: float = 0.25
 @export var kid_spawn_prob: float = 0.1
@@ -30,6 +30,13 @@ func _ready() -> void:
 	GlobalSignals.enemy_dead.connect(_on_enemy_dead)
 	GlobalSignals.finish_reached.connect(_on_finish_reached)
 	ui.generate_hearts(player.health)
+	
+	if use_globals:
+		#Valores controlados por las variables globales ahora
+		thrower_prob = GlobalSignals.paiasoLVL
+		kid_spawn_prob = GlobalSignals.ninoLVL
+		spawn_maus = GlobalSignals.mausLVL
+	
 	if self.game_seed != -1:
 		RNG.seed = self.game_seed
 	print("Seed de la partida: " + str(RNG.seed))

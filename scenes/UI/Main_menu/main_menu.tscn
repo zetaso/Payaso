@@ -30,6 +30,7 @@ grow_vertical = 2
 script = ExtResource("1_fd0xn")
 
 [node name="main" type="Panel" parent="." unique_id=1690671644]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -78,7 +79,6 @@ theme_override_font_sizes/font_size = 44
 text = "Exit"
 
 [node name="level_select" type="Panel" parent="." unique_id=1643644653]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -100,30 +100,48 @@ vertical_alignment = 1
 
 [node name="level1" type="Button" parent="level_select" unique_id=1583203400]
 layout_mode = 0
-offset_left = 673.0
+offset_left = 565.0
 offset_top = 301.0
-offset_right = 773.0
+offset_right = 665.0
 offset_bottom = 401.0
 theme_override_font_sizes/font_size = 44
 text = "1"
 
 [node name="level2" type="Button" parent="level_select" unique_id=1633477707]
 layout_mode = 0
-offset_left = 908.0
+offset_left = 731.0
 offset_top = 301.0
-offset_right = 1008.0
+offset_right = 831.0
 offset_bottom = 401.0
 theme_override_font_sizes/font_size = 44
 text = "2"
 
 [node name="level3" type="Button" parent="level_select" unique_id=1675211792]
 layout_mode = 0
-offset_left = 1167.0
+offset_left = 894.0
 offset_top = 301.0
-offset_right = 1267.0
+offset_right = 994.0
 offset_bottom = 401.0
 theme_override_font_sizes/font_size = 44
 text = "3"
+
+[node name="level4" type="Button" parent="level_select" unique_id=212720582]
+layout_mode = 0
+offset_left = 1040.0
+offset_top = 301.0
+offset_right = 1140.0
+offset_bottom = 401.0
+theme_override_font_sizes/font_size = 44
+text = "4"
+
+[node name="level5" type="Button" parent="level_select" unique_id=832268993]
+layout_mode = 0
+offset_left = 1181.0
+offset_top = 301.0
+offset_right = 1281.0
+offset_bottom = 401.0
+theme_override_font_sizes/font_size = 44
+text = "5"
 
 [node name="custom" type="Button" parent="level_select" unique_id=933916179]
 layout_mode = 0
@@ -276,11 +294,17 @@ text = "Atras"
 
 [connection signal="pressed" from="main/play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="main/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="level_select/level1" to="." method="_on_level_1_pressed"]
+[connection signal="pressed" from="level_select/level2" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="level_select/level3" to="." method="_on_level_3_pressed"]
+[connection signal="pressed" from="level_select/level4" to="." method="_on_level_4_pressed"]
+[connection signal="pressed" from="level_select/level5" to="." method="_on_level_5_pressed"]
 [connection signal="pressed" from="level_select/custom" to="." method="_on_custom_pressed"]
 [connection signal="pressed" from="level_select/atras" to="." method="_on_atrasLevel_pressed"]
 [connection signal="pressed" from="custom_level/paiaso_down" to="." method="_on_paiaso_down_pressed"]
 [connection signal="pressed" from="custom_level/paiaso_up" to="." method="_on_paiaso_up_pressed"]
 [connection signal="pressed" from="custom_level/nino_down" to="." method="_on_nino_down_pressed"]
 [connection signal="pressed" from="custom_level/nino_up" to="." method="_on_nino_up_pressed"]
+[connection signal="pressed" from="custom_level/jugar" to="." method="_on_jugar_pressed"]
 [connection signal="toggled" from="custom_level/CheckButton" to="." method="_on_check_button_toggled"]
 [connection signal="pressed" from="custom_level/atras" to="." method="_on_atrasCustom_pressed"]

@@ -12,3 +12,7 @@ signal finish_reached
 signal game_over
 
 var RNG = RandomNumberGenerator.new()
+
+var paiasoLVL: float = 0.2
+var ninoLVL: float = 0.1
+var mausLVL: bool = true

@@ -29,6 +29,7 @@ load_path = "res://.godot/imported/down_rope.png-bd35d071b4ef5545998575c7f37ee65
 
 [node name="Root Scene" type="Node3D" unique_id=1029756400]
 script = ExtResource("1_docf2")
+use_globals = true
 
 [node name="Control" type="Control" parent="." unique_id=93540575]
 texture_filter = 1
