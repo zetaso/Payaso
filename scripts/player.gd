@@ -7,8 +7,7 @@ extends Node3D
 @export var accel: float = 0.0
 @export var health: int = 3
 
-var facing_direction: Vector3 = Vector3.FORWARD
-var lerped_forward: Vector3 = Vector3.FORWARD
+var facing_rotation: Vector3 = Vector3.ZERO
 
 var initial_exhaustion: float = 3
 var default_exhaustion: float = 1
@@ -40,8 +39,12 @@ func _ready() -> void:
 	
 
 func _process(delta: float) -> void:
-	var looking_forward: bool = abs(rad_to_deg(rotation.y)) < 1 and abs(rad_to_deg(rotation.x)) < 45
+	# variable that holds the rotation but ignores full spins (360 deg)... so it is always in range ]-180, 180]
+	var clamped_euler_rot = Vector3i(int(round(rad_to_deg(rotation.x))) % 360, int(round(rad_to_deg(rotation.y))) % 360, 0.0)
+	clamped_euler_rot.x = clamped_euler_rot.x + 360 if clamped_euler_rot.x <= -180 else clamped_euler_rot.x
+	clamped_euler_rot.y = clamped_euler_rot.y + 360 if clamped_euler_rot.y <= -180 else clamped_euler_rot.y
 	
+	var looking_forward: bool = abs(clamped_euler_rot.y) % 360 == 0 and abs(clamped_euler_rot.x) < 45
 	if looking_forward:
 		exhaustion_left -= delta
 	
@@ -68,40 +71,33 @@ func _process(delta: float) -> void:
 	camera.position = lerp(quiet_camera_target_pos, moving_camera_target_pos, smoothed)
 	camera.rotation = lerp(quiet_camera_target_rot, moving_camera_target_rot, smoothed)
 	
-	# if Input.is_action_pressed("move_backwards") && looking_forward:
-	# 	velocity -= Vector3.FORWARD * speed
-	
 	if Input.is_action_just_pressed("look_left"):
 		interrupt()
-		facing_direction = facing_direction.rotated(Vector3.RIGHT, -rotation.x)
-		facing_direction = facing_direction.rotated(Vector3.UP, deg_to_rad(90))
+		facing_rotation.x = 0
+		facing_rotation.y += 90
 	
 	if Input.is_action_just_pressed("look_right"):
 		interrupt()
-		facing_direction = facing_direction.rotated(Vector3.RIGHT, -rotation.x)
-		facing_direction = facing_direction.rotated(Vector3.UP, deg_to_rad(-90))
+		facing_rotation.x = 0
+		facing_rotation.y -= 90
 	
-	var right_axis = Vector3.RIGHT.rotated(Vector3.UP, rotation.y)
-	
-	if rotation.y == deg_to_rad(90) or rotation.y == deg_to_rad(-90):
-		# disable buttons
-		handles.down_handle.visible = false
-		handles.up_handle.visible = false
+	if clamped_euler_rot.y == 90 or clamped_euler_rot.y == -90:
+		handles.down_handle.modulate.a = 0.1
+		handles.up_handle.modulate.a = 0.1
 		pass
 	else:
-		handles.down_handle.visible = true
-		handles.up_handle.visible = true
+		handles.down_handle.modulate.a = 0.25
+		handles.up_handle.modulate.a = 0.25
 		
-		if Input.is_action_just_pressed("look_up") and rotation.x <= deg_to_rad(45):
+		if Input.is_action_just_pressed("look_up") and clamped_euler_rot.x <= 45:
 			interrupt()
-			facing_direction = facing_direction.rotated(right_axis, deg_to_rad(89))
+			facing_rotation.x += 89
 		
-		if Input.is_action_just_pressed("look_down") and rotation.x >= deg_to_rad(-45):
+		if Input.is_action_just_pressed("look_down") and clamped_euler_rot.x >= -45:
 			interrupt()
-			facing_direction = facing_direction.rotated(right_axis, deg_to_rad(-89))
-	 
-	lerped_forward = lerp(lerped_forward, facing_direction, 0.3)
-	look_at(position + lerped_forward)
+			facing_rotation.x -= 89
+	
+	rotation = lerp(rotation, Vector3(deg_to_rad(facing_rotation.x), deg_to_rad(facing_rotation.y), 0.0), 0.3)
 	position += Vector3.FORWARD * speed * delta
 	
 	if (rotation.x < deg_to_rad(-45)):
