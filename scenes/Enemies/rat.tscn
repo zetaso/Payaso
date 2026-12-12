@@ -137,5 +137,10 @@ frame_progress = 0.40427175
 
 [node name="Stare Timer" type="Timer" parent="." unique_id=1285505371]
 
+[node name="Animation Timer" type="Timer" parent="." unique_id=1710754921]
+wait_time = 0.083
+autostart = true
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="Stare Timer" to="." method="_on_stare_timer_timeout"]
+[connection signal="timeout" from="Animation Timer" to="." method="_on_twos"]

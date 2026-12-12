@@ -5,18 +5,18 @@
 [ext_resource type="PackedScene" uid="uid://ro0e8tavmrkt" path="res://Assets/payaso_fondo.glb" id="2_sfakk"]
 [ext_resource type="Script" uid="uid://cojydia3m0sva" path="res://scripts/handles.gd" id="3_2pprb"]
 [ext_resource type="Texture2D" uid="uid://6nh6jt1eec87" path="res://Assets/ui_handle_bg.png" id="3_epl2j"]
-[ext_resource type="Texture2D" uid="uid://b18nj1j86gku3" path="res://Assets/win.jpg" id="3_pg1pp"]
+[ext_resource type="Texture2D" uid="uid://dg63q570fhesy" path="res://Assets/win1.png" id="3_pg1pp"]
 [ext_resource type="Texture2D" uid="uid://dww8qialc5gj4" path="res://Assets/ui_handle_arrow.png" id="4_2pprb"]
 [ext_resource type="PackedScene" uid="uid://raa60x5b6bqa" path="res://scenes/finish.tscn" id="4_docf2"]
 [ext_resource type="PackedScene" uid="uid://bv8pa1j0cet72" path="res://scenes/rope.tscn" id="4_imdew"]
-[ext_resource type="Texture2D" uid="uid://b5jvplvxgdd04" path="res://Assets/gei_over.jpg" id="4_pg1pp"]
+[ext_resource type="Texture2D" uid="uid://cmoksqa8l27a0" path="res://Assets/win2.png" id="4_lra4j"]
 [ext_resource type="Script" uid="uid://crpg6jhiq5vjb" path="res://scripts/UI.gd" id="6_epl2j"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_epl2j"]
-texture = ExtResource("3_pg1pp")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uherw"]
+bg_color = Color(0.18039216, 0.13333334, 0.1882353, 1)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lra4j"]
-texture = ExtResource("4_pg1pp")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gj07p"]
+bg_color = Color(0.18039216, 0.13333334, 0.1882353, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cyipa"]
 
@@ -56,7 +56,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_epl2j")
+theme_override_styles/panel = SubResource("StyleBoxFlat_uherw")
+
+[node name="TextureRect" type="TextureRect" parent="Control/Win" unique_id=1138793344]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_pg1pp")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="GameOver" type="Panel" parent="Control" unique_id=133229264]
 visible = false
@@ -66,7 +77,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_lra4j")
+theme_override_styles/panel = SubResource("StyleBoxFlat_gj07p")
+
+[node name="TextureRect" type="TextureRect" parent="Control/GameOver" unique_id=992609681]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_lra4j")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="Handles" type="Panel" parent="Control" unique_id=917388554]
 layout_mode = 1
@@ -217,7 +239,7 @@ rotation = 4.712389
 texture = ExtResource("4_2pprb")
 
 [node name="payaso_fondo" parent="." unique_id=278437837 instance=ExtResource("2_sfakk")]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.037172318, 0.06594658, -0.002207756)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.037, 0, -0.002)
 
 [node name="Player" parent="." unique_id=1280943325 instance=ExtResource("1_cgud6")]
 transform = Transform3D(1, 0, 0, 0, 0.98480767, 0.17364816, 0, -0.17364816, 0.98480767, 0, 30, 32)

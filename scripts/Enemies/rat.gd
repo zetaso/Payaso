@@ -19,6 +19,8 @@ var RNG = GlobalSignals.RNG
 var target_pos: Vector3 = Vector3.ZERO
 var minimum_stare_time_satisfied: bool = false
 
+var last: float = -1.0
+
 func _ready() -> void:
 	GlobalSignals.resolved_rat.connect(_on_resolved_cutter)
 	
@@ -26,6 +28,13 @@ func _ready() -> void:
 	_set_state(RatState.idle)
 	
 func _process(delta: float) -> void:
+	pass
+
+func _on_twos() -> void:
+	var now = Time.get_unix_time_from_system()
+	var delta: float = now - last if last > 0 else 0.083
+	last = now
+	
 	match current_state:
 		RatState.walk:
 			var player_pos = get_tree().current_scene.get_node("Player").global_position
@@ -46,6 +55,7 @@ func _process(delta: float) -> void:
 			
 		_:
 			print("something unexpected happen with cannon's state machine")
+	
 	pass
 
 func _set_state(state: RatState):

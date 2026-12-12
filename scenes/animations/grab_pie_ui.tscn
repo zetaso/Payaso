@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://3o5h221nxsa0"]
+
+[ext_resource type="Script" uid="uid://eta0t3vf3keh" path="res://scripts/grab_pie_ui.gd" id="1_50dou"]
+[ext_resource type="Texture2D" uid="uid://cibuurwhwfiwo" path="res://Assets/grab_pai3.png" id="4_t8kol"]
+[ext_resource type="Texture2D" uid="uid://capk8m75oh8ca" path="res://Assets/grab_pai4.png" id="5_s2nos"]
+[ext_resource type="Texture2D" uid="uid://dp4vlc7ei7rsq" path="res://Assets/grab_pai5.png" id="6_xujbu"]
+[ext_resource type="Texture2D" uid="uid://bolbqmj2ou6i2" path="res://Assets/grab_pai6.png" id="7_0lqj2"]
+[ext_resource type="Texture2D" uid="uid://bd4ihpbpq16k7" path="res://Assets/grab_pai7.png" id="8_gdyry"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_bm2xx"]
+frames = 5
+one_shot = true
+speed_scale = 12.0
+frame_0/texture = ExtResource("4_t8kol")
+frame_1/texture = ExtResource("5_s2nos")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("6_xujbu")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("7_0lqj2")
+frame_3/duration = 1.0
+frame_4/texture = ExtResource("8_gdyry")
+frame_4/duration = 1.0
+
+[node name="GrabPieUi" type="Control" unique_id=1153662720]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_50dou")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1050045142]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 484.273
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AnimatedTexture_bm2xx")
+
+[node name="Timer" type="Timer" parent="." unique_id=926551848]
+wait_time = 0.417
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="destroy"]

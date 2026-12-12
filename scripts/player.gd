@@ -30,6 +30,9 @@ var speed: float = 0.0
 @onready var rope: Node3D = $"../Rope"
 
 @onready var handles: Panel = $"../Control/Handles"
+@onready var ui: Control = $"../Control"
+
+const GRAB_PIE_UI = preload("uid://3o5h221nxsa0")
 
 func _ready() -> void:
 	GlobalSignals.resolved_failed.connect(_on_resolved_failed)
@@ -123,6 +126,9 @@ func _on_resolved_failed(dmg):
 
 func _on_resolved_pai():
 	print("comision de pai")
+	var anim = GRAB_PIE_UI.instantiate()
+	ui.add_child(anim)
+	anim.reset()
 	pass
 
 func _on_obstacle_appear():
