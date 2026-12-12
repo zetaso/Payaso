@@ -3,22 +3,25 @@
 [ext_resource type="Script" uid="uid://nxcrcp5j0d46" path="res://scripts/Main_menu/main_menu.gd" id="1_fd0xn"]
 [ext_resource type="Texture2D" uid="uid://dtv578bjbhw55" path="res://Assets/pashashos-Sheet.png" id="1_ixwx7"]
 [ext_resource type="Texture2D" uid="uid://2o5845h7f3es" path="res://Assets/rat.png" id="2_fd0xn"]
+[ext_resource type="Texture2D" uid="uid://583d7ygsa3in" path="res://Assets/cannon_payaso.png" id="3_0mchr"]
 [ext_resource type="Texture2D" uid="uid://0mlf3mmk1gi0" path="res://Assets/nino_aligned.png" id="3_j0yvm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0h2g"]
 bg_color = Color(0.48032486, 0.03022184, 0.13067997, 1)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fd0xn"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_k0h2g"]
 atlas = ExtResource("1_ixwx7")
 region = Rect2(9, 53.5, 312, 276)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6jqwh"]
-atlas = ExtResource("2_fd0xn")
-region = Rect2(104.5, 5, 92, 138)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_iismu"]
 atlas = ExtResource("3_j0yvm")
 region = Rect2(32.96051, 3.413025, 197.2102, 272.23587)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jqwh"]
+atlas = ExtResource("2_fd0xn")
+region = Rect2(104.5, 5, 92, 138)
 
 [node name="MainMenu" type="Control" unique_id=1274389277]
 layout_mode = 3
@@ -79,6 +82,7 @@ theme_override_font_sizes/font_size = 44
 text = "Exit"
 
 [node name="level_select" type="Panel" parent="." unique_id=1643644653]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -98,48 +102,49 @@ text = "Seleccionar nivel"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="level1" type="Button" parent="level_select" unique_id=1583203400]
-layout_mode = 0
-offset_left = 565.0
-offset_top = 301.0
-offset_right = 665.0
-offset_bottom = 401.0
+[node name="HBoxContainer" type="HBoxContainer" parent="level_select" unique_id=104495702]
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -258.0
+offset_top = -155.49991
+offset_right = 258.00024
+offset_bottom = -55.49991
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="level1" type="Button" parent="level_select/HBoxContainer" unique_id=1583203400]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
 theme_override_font_sizes/font_size = 44
 text = "1"
 
-[node name="level2" type="Button" parent="level_select" unique_id=1633477707]
-layout_mode = 0
-offset_left = 731.0
-offset_top = 301.0
-offset_right = 831.0
-offset_bottom = 401.0
+[node name="level2" type="Button" parent="level_select/HBoxContainer" unique_id=1633477707]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
 theme_override_font_sizes/font_size = 44
 text = "2"
 
-[node name="level3" type="Button" parent="level_select" unique_id=1675211792]
-layout_mode = 0
-offset_left = 894.0
-offset_top = 301.0
-offset_right = 994.0
-offset_bottom = 401.0
+[node name="level3" type="Button" parent="level_select/HBoxContainer" unique_id=1675211792]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
 theme_override_font_sizes/font_size = 44
 text = "3"
 
-[node name="level4" type="Button" parent="level_select" unique_id=212720582]
-layout_mode = 0
-offset_left = 1040.0
-offset_top = 301.0
-offset_right = 1140.0
-offset_bottom = 401.0
+[node name="level4" type="Button" parent="level_select/HBoxContainer" unique_id=212720582]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
 theme_override_font_sizes/font_size = 44
 text = "4"
 
-[node name="level5" type="Button" parent="level_select" unique_id=832268993]
-layout_mode = 0
-offset_left = 1181.0
-offset_top = 301.0
-offset_right = 1281.0
-offset_bottom = 401.0
+[node name="level5" type="Button" parent="level_select/HBoxContainer" unique_id=832268993]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
 theme_override_font_sizes/font_size = 44
 text = "5"
 
@@ -162,7 +167,6 @@ theme_override_font_sizes/font_size = 44
 text = "Atras"
 
 [node name="custom_level" type="Panel" parent="." unique_id=348864333]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -182,7 +186,175 @@ text = "Personalizar IA enemiga"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="HBoxContainer" type="HBoxContainer" parent="custom_level" unique_id=1802415307]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -646.0
+offset_top = -180.0
+offset_right = 646.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 64
+
+[node name="PanelContainer" type="PanelContainer" parent="custom_level/HBoxContainer" unique_id=1079541946]
+custom_minimum_size = Vector2(280, 360)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_fd0xn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="custom_level/HBoxContainer/PanelContainer" unique_id=416976432]
+layout_mode = 2
+
+[node name="paiaso" type="TextureRect" parent="custom_level/HBoxContainer/PanelContainer/VBoxContainer" unique_id=269026659]
+layout_mode = 2
+texture = SubResource("AtlasTexture_k0h2g")
+expand_mode = 4
+stretch_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="custom_level/HBoxContainer/PanelContainer/VBoxContainer" unique_id=659001932]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="paiaso_down" type="Button" parent="custom_level/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1912894476]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 48
+text = "v"
+
+[node name="paiaso_level" type="RichTextLabel" parent="custom_level/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1031869079]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 48
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="paiaso_up" type="Button" parent="custom_level/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1499360573]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 48
+text = "^"
+
+[node name="PanelContainer2" type="PanelContainer" parent="custom_level/HBoxContainer" unique_id=688899394]
+custom_minimum_size = Vector2(280, 360)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_fd0xn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="custom_level/HBoxContainer/PanelContainer2" unique_id=712148785]
+layout_mode = 2
+
+[node name="paiaso" type="TextureRect" parent="custom_level/HBoxContainer/PanelContainer2/VBoxContainer" unique_id=854708158]
+layout_mode = 2
+texture = ExtResource("3_0mchr")
+expand_mode = 4
+stretch_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="custom_level/HBoxContainer/PanelContainer2/VBoxContainer" unique_id=1320716361]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="cannon_down" type="Button" parent="custom_level/HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=130211112]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 48
+text = "v"
+
+[node name="cannon_level" type="RichTextLabel" parent="custom_level/HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1902549504]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 48
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cannon_up" type="Button" parent="custom_level/HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1648357573]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 48
+text = "^"
+
+[node name="PanelContainer3" type="PanelContainer" parent="custom_level/HBoxContainer" unique_id=2088669723]
+custom_minimum_size = Vector2(280, 360)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_fd0xn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="custom_level/HBoxContainer/PanelContainer3" unique_id=821172309]
+layout_mode = 2
+
+[node name="nino" type="TextureRect" parent="custom_level/HBoxContainer/PanelContainer3/VBoxContainer" unique_id=1575644575]
+layout_mode = 2
+texture = SubResource("AtlasTexture_iismu")
+expand_mode = 4
+stretch_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="custom_level/HBoxContainer/PanelContainer3/VBoxContainer" unique_id=1929947139]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="nino_down" type="Button" parent="custom_level/HBoxContainer/PanelContainer3/VBoxContainer/HBoxContainer" unique_id=803533304]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 48
+text = "v"
+
+[node name="nino_level" type="RichTextLabel" parent="custom_level/HBoxContainer/PanelContainer3/VBoxContainer/HBoxContainer" unique_id=1069253883]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 48
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="nino_up" type="Button" parent="custom_level/HBoxContainer/PanelContainer3/VBoxContainer/HBoxContainer" unique_id=133642615]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 48
+text = "^"
+
+[node name="PanelContainer4" type="PanelContainer" parent="custom_level/HBoxContainer" unique_id=1320662618]
+custom_minimum_size = Vector2(280, 360)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_fd0xn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="custom_level/HBoxContainer/PanelContainer4" unique_id=1677630218]
+layout_mode = 2
+
+[node name="maus" type="TextureRect" parent="custom_level/HBoxContainer/PanelContainer4/VBoxContainer" unique_id=1675134521]
+layout_mode = 2
+texture = SubResource("AtlasTexture_6jqwh")
+expand_mode = 4
+stretch_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="custom_level/HBoxContainer/PanelContainer4/VBoxContainer" unique_id=613142716]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="maus_down" type="Button" parent="custom_level/HBoxContainer/PanelContainer4/VBoxContainer/HBoxContainer" unique_id=1802107427]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 48
+text = "v"
+
+[node name="maus_level" type="RichTextLabel" parent="custom_level/HBoxContainer/PanelContainer4/VBoxContainer/HBoxContainer" unique_id=361282902]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 48
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="maus_up" type="Button" parent="custom_level/HBoxContainer/PanelContainer4/VBoxContainer/HBoxContainer" unique_id=743294391]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 48
+text = "^"
+
 [node name="paiaso_level" type="RichTextLabel" parent="custom_level" unique_id=521368388]
+visible = false
 layout_mode = 0
 offset_left = 438.0
 offset_top = 634.0
@@ -194,6 +366,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="nino_level" type="RichTextLabel" parent="custom_level" unique_id=352460498]
+visible = false
 layout_mode = 0
 offset_left = 914.0
 offset_top = 634.0
@@ -205,6 +378,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="paiaso_down" type="Button" parent="custom_level" unique_id=957959849]
+visible = false
 layout_mode = 0
 offset_left = 325.0
 offset_top = 630.0
@@ -214,6 +388,7 @@ theme_override_font_sizes/font_size = 44
 text = "v"
 
 [node name="paiaso_up" type="Button" parent="custom_level" unique_id=630230758]
+visible = false
 layout_mode = 0
 offset_left = 551.0
 offset_top = 631.0
@@ -223,6 +398,7 @@ theme_override_font_sizes/font_size = 44
 text = "^"
 
 [node name="nino_down" type="Button" parent="custom_level" unique_id=770966928]
+visible = false
 layout_mode = 0
 offset_left = 799.0
 offset_top = 631.0
@@ -232,6 +408,7 @@ theme_override_font_sizes/font_size = 44
 text = "v"
 
 [node name="nino_up" type="Button" parent="custom_level" unique_id=1356279738]
+visible = false
 layout_mode = 0
 offset_left = 1026.0
 offset_top = 631.0
@@ -250,6 +427,7 @@ theme_override_font_sizes/font_size = 44
 text = " JUGAR"
 
 [node name="paiaso" type="TextureRect" parent="custom_level" unique_id=1552951760]
+visible = false
 layout_mode = 0
 offset_left = 362.0
 offset_top = 351.0
@@ -258,6 +436,7 @@ offset_bottom = 627.0
 texture = SubResource("AtlasTexture_k0h2g")
 
 [node name="maus" type="TextureRect" parent="custom_level" unique_id=681289918]
+visible = false
 layout_mode = 0
 offset_left = 1277.0
 offset_top = 390.0
@@ -266,6 +445,7 @@ offset_bottom = 600.0
 texture = SubResource("AtlasTexture_6jqwh")
 
 [node name="nino" type="TextureRect" parent="custom_level" unique_id=935168502]
+visible = false
 layout_mode = 0
 offset_left = 874.0
 offset_top = 353.0
@@ -274,6 +454,7 @@ offset_bottom = 625.0
 texture = SubResource("AtlasTexture_iismu")
 
 [node name="CheckButton" type="CheckButton" parent="custom_level" unique_id=181911656]
+visible = false
 layout_mode = 1
 offset_left = 1247.0
 offset_top = 629.00006
@@ -294,17 +475,21 @@ text = "Atras"
 
 [connection signal="pressed" from="main/play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="main/exit" to="." method="_on_exit_pressed"]
-[connection signal="pressed" from="level_select/level1" to="." method="_on_level_1_pressed"]
-[connection signal="pressed" from="level_select/level2" to="." method="_on_level_2_pressed"]
-[connection signal="pressed" from="level_select/level3" to="." method="_on_level_3_pressed"]
-[connection signal="pressed" from="level_select/level4" to="." method="_on_level_4_pressed"]
-[connection signal="pressed" from="level_select/level5" to="." method="_on_level_5_pressed"]
+[connection signal="pressed" from="level_select/HBoxContainer/level1" to="." method="_on_level_1_pressed"]
+[connection signal="pressed" from="level_select/HBoxContainer/level2" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="level_select/HBoxContainer/level3" to="." method="_on_level_3_pressed"]
+[connection signal="pressed" from="level_select/HBoxContainer/level4" to="." method="_on_level_4_pressed"]
+[connection signal="pressed" from="level_select/HBoxContainer/level5" to="." method="_on_level_5_pressed"]
 [connection signal="pressed" from="level_select/custom" to="." method="_on_custom_pressed"]
 [connection signal="pressed" from="level_select/atras" to="." method="_on_atrasLevel_pressed"]
-[connection signal="pressed" from="custom_level/paiaso_down" to="." method="_on_paiaso_down_pressed"]
-[connection signal="pressed" from="custom_level/paiaso_up" to="." method="_on_paiaso_up_pressed"]
-[connection signal="pressed" from="custom_level/nino_down" to="." method="_on_nino_down_pressed"]
-[connection signal="pressed" from="custom_level/nino_up" to="." method="_on_nino_up_pressed"]
+[connection signal="pressed" from="custom_level/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/paiaso_down" to="." method="_on_paiaso_down_pressed"]
+[connection signal="pressed" from="custom_level/HBoxContainer/PanelContainer/VBoxContainer/HBoxContainer/paiaso_up" to="." method="_on_paiaso_up_pressed"]
+[connection signal="pressed" from="custom_level/HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/cannon_down" to="." method="_on_cannon_down_pressed"]
+[connection signal="pressed" from="custom_level/HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/cannon_up" to="." method="_on_cannon_up_pressed"]
+[connection signal="pressed" from="custom_level/HBoxContainer/PanelContainer3/VBoxContainer/HBoxContainer/nino_down" to="." method="_on_nino_down_pressed"]
+[connection signal="pressed" from="custom_level/HBoxContainer/PanelContainer3/VBoxContainer/HBoxContainer/nino_up" to="." method="_on_nino_up_pressed"]
+[connection signal="pressed" from="custom_level/HBoxContainer/PanelContainer4/VBoxContainer/HBoxContainer/maus_down" to="." method="_on_maus_down_pressed"]
+[connection signal="pressed" from="custom_level/HBoxContainer/PanelContainer4/VBoxContainer/HBoxContainer/maus_up" to="." method="_on_maus_up_pressed"]
 [connection signal="pressed" from="custom_level/jugar" to="." method="_on_jugar_pressed"]
 [connection signal="toggled" from="custom_level/CheckButton" to="." method="_on_check_button_toggled"]
 [connection signal="pressed" from="custom_level/atras" to="." method="_on_atrasCustom_pressed"]

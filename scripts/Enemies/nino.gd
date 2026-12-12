@@ -41,7 +41,22 @@ func _process(_delta: float) -> void:
 		animated_sprite.play("Idle")
 		timer.start(idle_to_smile)
 
-func _on_timer_timeout() -> void:	
+func _on_timer_timeout() -> void:
+	match current_state:
+		states.doing_funi: #si nino llega a este punto, ya es game over
+			current_state = states.did_funi
+			animated_sprite.play("did_the_funi")
+			timer.start(0.1)
+			
+		states.did_funi:
+			print("Nino: JUGADOR TROLIADO, GAME OVER")
+			timer.stop()
+			GlobalSignals.game_over.emit()
+			
+		_:
+			print("something unexpected happen with nino's state machine")
+			
+func on_sample_trigger():
 	match current_state:
 		states.idle:
 			current_state = states.smile
@@ -57,16 +72,6 @@ func _on_timer_timeout() -> void:
 			current_state = states.doing_funi
 			animated_sprite.play("about_to_do_a_funi")
 			timer.start(funi_to_kill)
-			
-		states.doing_funi: #si nino llega a este punto, ya es game over
-			current_state = states.did_funi
-			animated_sprite.play("did_the_funi")
-			timer.start(0.1)
-			
-		states.did_funi:
-			print("Nino: JUGADOR TROLIADO, GAME OVER")
-			timer.stop()
-			GlobalSignals.game_over.emit()
 			
 		_:
 			print("something unexpected happen with nino's state machine")

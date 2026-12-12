@@ -20,6 +20,3 @@ func _ready() -> void:
 		d += spacing
 		pass
 	pass
-
-func _process(delta: float) -> void:
-	pass

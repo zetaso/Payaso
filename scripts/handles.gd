@@ -3,7 +3,7 @@ extends Panel
 @onready var left_handle: NinePatchRect = $LeftHandle
 @onready var right_handle: NinePatchRect = $RightHandle
 @onready var down_handle: NinePatchRect = $DownHandle
-@onready var up_handle: NinePatchRect = $UpHandle
+#@onready var up_handle: NinePatchRect = $UpHandle
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,10 +23,10 @@ func _process(delta: float) -> void:
 	else:
 		Input.action_release("look_right")
 	
-	if mouse_pos.y <= 64:
-		Input.action_press("look_up")
-	else:
-		Input.action_release("look_up")
+	#if mouse_pos.y <= 64:
+	#	Input.action_press("look_up")
+	#else:
+	#	Input.action_release("look_up")
 	
 	if mouse_pos.y >= get_window().size.y - 64:
 		Input.action_press("look_down")

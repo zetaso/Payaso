@@ -112,7 +112,7 @@ script = ExtResource("1_jekt7")
 stare_time = 3.0
 minimum_stare_time = 9.0
 movement_speed = 8.0
-idle_time = Vector2(12, 16)
+idle_time = Vector2(10, 14)
 
 [node name="Ball" type="AnimatedSprite3D" parent="." unique_id=1856192504]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -135,7 +135,7 @@ frame_progress = 0.40427175
 
 [node name="Timer" type="Timer" parent="." unique_id=1211564570]
 
-[node name="Stare Timer" type="Timer" parent="." unique_id=1285505371]
+[node name="Stare Timer" type="Timer" parent="." unique_id=2059584588]
 
 [node name="Animation Timer" type="Timer" parent="." unique_id=1710754921]
 wait_time = 0.083

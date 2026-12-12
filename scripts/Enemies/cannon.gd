@@ -1,67 +1,79 @@
 extends Node3D
 
 @onready var timer = $Timer
-@onready var animated_sprite = $AnimatedSprite3D
+@onready var cannon = $AnimatedSprite3D
+
 const CANNON_BULLET = preload("uid://c35yfwbajct7b")
+var bullet: Node3D = null
 
 @export var times: Array[Vector2i] = []
 
-enum states {slept, first, second, head, blink, spark, explode}
-var current_state: states = states.slept
+enum CannonState {slept, first, second, head, blink, spark, explode}
+var current_state: CannonState = CannonState.slept
 var RNG = GlobalSignals.RNG
 
 func _ready() -> void:
-	current_state = states.slept
-	timer.start(RNG.randf_range(times[0].x, times[0].y))
-	print("slept")
-	animated_sprite.play("slept")
+	_set_state(CannonState.slept)
 
-func _on_timer_timeout() -> void:
+func _set_state(state: CannonState):
+	current_state = state
+	
 	match current_state:
-		states.slept:
-			current_state = states.first
-			print("first")
-			animated_sprite.play("first")
-			timer.start(RNG.randf_range(times[1].x, times[1].y))
-			
-		states.first:
-			current_state = states.second
-			print("second")
-			animated_sprite.play("second")
-			timer.start(RNG.randf_range(times[2].x, times[2].y))
-			
-		states.second:
-			current_state = states.head
-			print("head")
-			animated_sprite.play("head")
-			timer.start(RNG.randf_range(times[3].x, times[3].y))
-			
-		states.head:
-			current_state = states.blink
-			print("blink")
-			animated_sprite.play("blink")
-			timer.start(1.0 / 12.0)
-			
-		states.blink:
-			current_state = states.spark
-			print("spark")
-			animated_sprite.play("spark")
-			timer.start(RNG.randf_range(times[5].x, times[5].y))
-			
-		states.spark:
-			current_state = states.explode
-			print("explode")
-			animated_sprite.play("explode")
-			var bullet = CANNON_BULLET.instantiate()
-			add_child(bullet)
-			timer.start(2.0 / 12.0)
-			
-		states.explode:
-			current_state = states.slept
-			print("slept")
-			animated_sprite.play("slept")
+		CannonState.slept:
 			timer.start(RNG.randf_range(times[0].x, times[0].y))
+			cannon.play("slept")
+			
+		CannonState.first:
+			timer.start(RNG.randf_range(times[1].x, times[1].y))
+			cannon.play("first")
+			
+		CannonState.second:
+			timer.start(RNG.randf_range(times[2].x, times[2].y))
+			cannon.play("second")
+			
+		CannonState.head:
+			timer.start(RNG.randf_range(times[3].x, times[3].y))
+			cannon.play("head")
+			
+		CannonState.blink:
+			timer.start(1.0 / 12.0)
+			cannon.play("blink")
+			
+		CannonState.explode:
+			cannon.play("explode")
+			
+			bullet = CANNON_BULLET.instantiate()
+			add_child(bullet)
+			bullet.global_position = global_position
 			
 		_:
 			print("something unexpected happen with cannon's state machine")
+
+func _on_timer_timeout() -> void:
+	match current_state:
+		CannonState.head:
+			_set_state(CannonState.blink)
 			
+		CannonState.blink:
+			_set_state(CannonState.explode)
+			
+		CannonState.explode:
+			_set_state(CannonState.slept)
+		
+		_:
+			pass
+			
+func on_sample_trigger():
+	match current_state:
+		CannonState.slept:
+			_set_state(CannonState.first)
+			
+		CannonState.first:
+			_set_state(CannonState.second)
+			
+		CannonState.second:
+			_set_state(CannonState.head)
+		
+		_:
+			pass
+	pass

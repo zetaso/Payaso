@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bv8pa1j0cet72" path="res://scenes/rope.tscn" id="4_imdew"]
 [ext_resource type="Texture2D" uid="uid://cmoksqa8l27a0" path="res://Assets/win2.png" id="4_lra4j"]
 [ext_resource type="Script" uid="uid://crpg6jhiq5vjb" path="res://scripts/UI.gd" id="6_epl2j"]
+[ext_resource type="PackedScene" uid="uid://c2ilu88cujo0g" path="res://scenes/Enemies/cannon.tscn" id="12_lra4j"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uherw"]
 bg_color = Color(0.18039216, 0.13333334, 0.1882353, 1)
@@ -29,6 +30,7 @@ load_path = "res://.godot/imported/down_rope.png-bd35d071b4ef5545998575c7f37ee65
 
 [node name="Root Scene" type="Node3D" unique_id=1029756400]
 script = ExtResource("1_docf2")
+spawn_interval = 1.0
 use_globals = true
 
 [node name="Control" type="Control" parent="." unique_id=93540575]
@@ -206,6 +208,7 @@ rotation = 1.5707964
 texture = ExtResource("4_2pprb")
 
 [node name="UpHandle" type="NinePatchRect" parent="Control/Handles" unique_id=133969170]
+visible = false
 modulate = Color(1, 1, 1, 0.2509804)
 layout_mode = 1
 anchors_preset = 10
@@ -395,5 +398,8 @@ pixel_size = 0.03
 texture_filter = 0
 render_priority = 1
 texture = SubResource("CompressedTexture2D_imdew")
+
+[node name="Cannon" parent="." unique_id=1293275222 instance=ExtResource("12_lra4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 24.586023, -46)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

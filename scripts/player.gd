@@ -86,11 +86,11 @@ func _process(delta: float) -> void:
 	
 	if clamped_euler_rot.y == 90 or clamped_euler_rot.y == -90:
 		handles.down_handle.modulate.a = 0.1
-		handles.up_handle.modulate.a = 0.1
+		#handles.up_handle.modulate.a = 0.1
 		pass
 	else:
 		handles.down_handle.modulate.a = 0.25
-		handles.up_handle.modulate.a = 0.25
+		#handles.up_handle.modulate.a = 0.25
 		
 		if Input.is_action_just_pressed("look_up") and clamped_euler_rot.x <= 45:
 			interrupt()

@@ -13,13 +13,12 @@ var cutter: Node3D = null
 @export var movement_speed: float = 0.0
 @export var idle_time: Vector2 = Vector2.ZERO
 
-enum RatState { idle, walk, stare, dummy, escape }
+enum RatState { idle, walk, stare, dummy, escape, disabled }
 var current_state: RatState = RatState.idle
-var RNG = GlobalSignals.RNG
 var target_pos: Vector3 = Vector3.ZERO
 var minimum_stare_time_satisfied: bool = false
-
 var last: float = -1.0
+var RNG = GlobalSignals.RNG
 
 func _ready() -> void:
 	GlobalSignals.resolved_rat.connect(_on_resolved_cutter)
@@ -49,12 +48,10 @@ func _on_twos() -> void:
 			position = position.move_toward(target_pos, movement_speed * delta)
 			
 			if position.distance_to(target_pos) == 0:
-				_set_state(RatState.idle)
-				# inactive forever
-				timer.start(999.0)
+				_set_state(RatState.disabled)
 			
 		_:
-			print("something unexpected happen with cannon's state machine")
+			pass
 	
 	pass
 
@@ -90,11 +87,25 @@ func _set_state(state: RatState):
 		RatState.escape:
 			ball.play()
 			rat.play("walk") # walk back
+		
+		RatState.disabled:
+			stare_timer.paused = true
+			ball.pause()
+			rat.play("idle")
+			timer.start(999.0)
 			
 		_:
-			print("something unexpected happen with cannon's state machine")
+			pass
 			
 func _on_timer_timeout() -> void:
+	match current_state:
+		RatState.stare:
+			_set_state(RatState.walk)
+			
+		_:
+			pass
+			
+func on_sample_trigger() -> void:
 	match current_state:
 		RatState.idle:
 			_set_state(RatState.walk)
@@ -102,11 +113,13 @@ func _on_timer_timeout() -> void:
 		RatState.stare:
 			if minimum_stare_time_satisfied:
 				_set_state(RatState.dummy)
-			else:
-				_set_state(RatState.walk)
+		
+		RatState.walk:
+			if minimum_stare_time_satisfied:
+				_set_state(RatState.dummy)
 			
 		_:
-			print("something unexpected happen with cannon's state machine")
+			pass
 	
 func _on_stare_timer_timeout() -> void:
 	minimum_stare_time_satisfied = true
