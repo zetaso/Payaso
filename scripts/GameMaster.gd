@@ -4,6 +4,8 @@ extends Node3D
 @onready var player = $Player
 @onready var finishLine = $Finish
 @onready var ui = $Control
+@onready var spawn_derecha = $spawn_points/derecha
+@onready var spawn_izquierda = $spawn_points/izquierda
 
 const THROWER_ENEMY = preload("uid://d1hq8ta31soew")
 #const CANNON_ENEMY = preload("uid://c2ilu88cujo0g")
@@ -30,11 +32,18 @@ var maus: Node3D = null
 
 var current_enemy_quantity = 0
 var RNG = GlobalSignals.RNG
+var spawn_points_izquierda: Array[Node] = []
+var spawn_points_derecha: Array[Node] = []
 
+var available_spawns: Array[int] = []
+var selected_spawn: Node
 func _ready() -> void:
 	GlobalSignals.enemy_dead.connect(_on_enemy_dead)
 	GlobalSignals.finish_reached.connect(_on_finish_reached)
 	ui.generate_hearts(player.health)
+	spawn_points_izquierda = spawn_izquierda.find_children("*")
+	spawn_points_derecha = spawn_derecha.find_children("*")
+	
 	
 	if use_globals:
 		#Valores controlados por las variables globales ahora
@@ -80,11 +89,9 @@ func _on_timer_timeout() -> void:
 				var thrower = THROWER_ENEMY.instantiate() #SPAWNEA UN MALARDO
 				add_child(thrower)
 				
-				var offset_x = 30
-				var offset_y = RNG.randi_range(-10,10)
-				var offset_z = RNG.randi_range(-10,10)
-				#ternario para ver si aparece a la izquierda o a la derecha
-				thrower.position = Vector3(player.position.x + offset_x, player.position.y + offset_y,player.position.z + offset_z) if RNG.randi_range(0,1) else Vector3(player.position.x - offset_x, player.position.y + offset_y,player.position.z + offset_z)
+				_available_spawn() 
+				thrower.position = selected_spawn.position
+				#thrower.position = Vector3(player.position.x + offset_x, player.position.y + offset_y,player.position.z + offset_z) if RNG.randi_range(0,1) else Vector3(player.position.x - offset_x, player.position.y + offset_y,player.position.z + offset_z)
 				enemy_queue.append(thrower)
 				current_enemy_quantity += 1
 				print("Lanzador spawneado")
@@ -112,7 +119,25 @@ func _on_timer_timeout() -> void:
 				else:
 					maus.on_sample_trigger()
 					pass
-				
+
+func _available_spawn() -> void:
+	available_spawns = []
+	var current_player_pos = player.global_position
+	#Uso indices en vez de el nodo en sí para despues usar el indice en "spawn_points_derecha"
+	#Sin necesidad de usar otro for, y asi determino a que lado sale con un coinflip
+	
+	for i in range(0,spawn_points_izquierda.size()):
+		if int(spawn_points_izquierda[i].position.z) in range(current_player_pos.z-20,current_player_pos.z+20):
+			available_spawns.append(i)
+			print(available_spawns)
+			
+	select_spawn()
+
+func select_spawn():
+	var index = available_spawns[RNG.randi_range(0,available_spawns.size()-1)] 
+	print("salio: ",index)
+	selected_spawn = spawn_points_izquierda[index] if RNG.randi_range(0,1) else spawn_points_derecha[(index+1)*-1]
+
 func _on_enemy_dead():
 	current_enemy_quantity -= 1
 

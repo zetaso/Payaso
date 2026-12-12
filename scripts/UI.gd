@@ -8,8 +8,6 @@ extends Control
 @onready var hbox = $HBoxContainer
 @export var heartOffset = 73
 @onready var handles = $Handles
-@onready var gameover = $GameOver
-@onready var win = $Win
 
 var heartArray: Array = []
 
@@ -30,10 +28,8 @@ func _on_health_changed(current: int):
 		heartArray[i].highlight(i < current)
 
 func _on_gameover():
-	handles.visible = false
-	gameover.visible = true
+	get_tree().change_scene_to_file("res://scenes/game_over.tscn")
 
 func _on_finish_reach():
-	handles.visible = false
-	win.visible = true
+	get_tree().change_scene_to_file("res://scenes/win.tscn")
 	

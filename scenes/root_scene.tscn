@@ -5,19 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://ro0e8tavmrkt" path="res://Assets/payaso_fondo.glb" id="2_sfakk"]
 [ext_resource type="Script" uid="uid://cojydia3m0sva" path="res://scripts/handles.gd" id="3_2pprb"]
 [ext_resource type="Texture2D" uid="uid://6nh6jt1eec87" path="res://Assets/ui_handle_bg.png" id="3_epl2j"]
-[ext_resource type="Texture2D" uid="uid://dg63q570fhesy" path="res://Assets/win1.png" id="3_pg1pp"]
 [ext_resource type="Texture2D" uid="uid://dww8qialc5gj4" path="res://Assets/ui_handle_arrow.png" id="4_2pprb"]
 [ext_resource type="PackedScene" uid="uid://raa60x5b6bqa" path="res://scenes/finish.tscn" id="4_docf2"]
 [ext_resource type="PackedScene" uid="uid://bv8pa1j0cet72" path="res://scenes/rope.tscn" id="4_imdew"]
-[ext_resource type="Texture2D" uid="uid://cmoksqa8l27a0" path="res://Assets/win2.png" id="4_lra4j"]
 [ext_resource type="Script" uid="uid://crpg6jhiq5vjb" path="res://scripts/UI.gd" id="6_epl2j"]
+[ext_resource type="Texture2D" uid="uid://d4km848damkks" path="res://Assets/persona1.png" id="11_pg1pp"]
 [ext_resource type="PackedScene" uid="uid://c2ilu88cujo0g" path="res://scenes/Enemies/cannon.tscn" id="12_lra4j"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uherw"]
-bg_color = Color(0.18039216, 0.13333334, 0.1882353, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gj07p"]
-bg_color = Color(0.18039216, 0.13333334, 0.1882353, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cyipa"]
 
@@ -49,48 +42,6 @@ layout_mode = 0
 offset_right = 174.0
 offset_bottom = 138.0
 scale = Vector2(0.5, 0.5)
-
-[node name="Win" type="Panel" parent="Control" unique_id=2029812951]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_uherw")
-
-[node name="TextureRect" type="TextureRect" parent="Control/Win" unique_id=1138793344]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("3_pg1pp")
-expand_mode = 3
-stretch_mode = 5
-
-[node name="GameOver" type="Panel" parent="Control" unique_id=133229264]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_gj07p")
-
-[node name="TextureRect" type="TextureRect" parent="Control/GameOver" unique_id=992609681]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("4_lra4j")
-expand_mode = 3
-stretch_mode = 5
 
 [node name="Handles" type="Panel" parent="Control" unique_id=917388554]
 layout_mode = 1
@@ -208,7 +159,6 @@ rotation = 1.5707964
 texture = ExtResource("4_2pprb")
 
 [node name="UpHandle" type="NinePatchRect" parent="Control/Handles" unique_id=133969170]
-visible = false
 modulate = Color(1, 1, 1, 0.2509804)
 layout_mode = 1
 anchors_preset = 10
@@ -243,6 +193,96 @@ texture = ExtResource("4_2pprb")
 
 [node name="payaso_fondo" parent="." unique_id=278437837 instance=ExtResource("2_sfakk")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.037, 0, -0.002)
+
+[node name="spawn_points" type="Node3D" parent="." unique_id=1887833447]
+
+[node name="izquierda" type="Node3D" parent="spawn_points" unique_id=2114851488]
+
+[node name="spawn1" type="Node3D" parent="spawn_points/izquierda" unique_id=2145345807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.156, 29.675, 27.819)
+
+[node name="spawn2" type="Node3D" parent="spawn_points/izquierda" unique_id=210286666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.133, 29.675, 18.05)
+
+[node name="spawn3" type="Node3D" parent="spawn_points/izquierda" unique_id=1884625537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.46, 29.675, 4.805)
+
+[node name="spawn4" type="Node3D" parent="spawn_points/izquierda" unique_id=776658879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.02419, 29.675, -5.887652)
+
+[node name="spawn5" type="Node3D" parent="spawn_points/izquierda" unique_id=71218251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.859562, 29.675, -15.061631)
+
+[node name="spawn6" type="Node3D" parent="spawn_points/izquierda" unique_id=166021623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.467262, 29.675, -24.208447)
+
+[node name="spawn7" type="Node3D" parent="spawn_points/izquierda" unique_id=459943251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.08743, 29.675, -33.04469)
+
+[node name="spawn8" type="Node3D" parent="spawn_points/izquierda" unique_id=784443670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.208, 24.613, 27.819)
+
+[node name="spawn9" type="Node3D" parent="spawn_points/izquierda" unique_id=1815204462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.243866, 24.613, 18.029919)
+
+[node name="spawn10" type="Node3D" parent="spawn_points/izquierda" unique_id=1448000742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.767822, 24.613, 7.66212)
+
+[node name="spawn11" type="Node3D" parent="spawn_points/izquierda" unique_id=1620132368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.103134, 24.613, -3.7312212)
+
+[node name="spawn12" type="Node3D" parent="spawn_points/izquierda" unique_id=1848586080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.316235, 24.613, -12.412981)
+
+[node name="spawn13" type="Node3D" parent="spawn_points/izquierda" unique_id=1519834620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.54203, 24.613, -25.154308)
+
+[node name="spawn14" type="Node3D" parent="spawn_points/izquierda" unique_id=1987984365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.88155, 24.613, -34.49778)
+
+[node name="derecha" type="Node3D" parent="spawn_points" unique_id=1145659939]
+
+[node name="spawn15" type="Node3D" parent="spawn_points/derecha" unique_id=2020005212]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 44.154125, 29.675, -34.790123)
+
+[node name="spawn16" type="Node3D" parent="spawn_points/derecha" unique_id=706408341]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 48.0983, 29.675, -25.369953)
+
+[node name="spawn17" type="Node3D" parent="spawn_points/derecha" unique_id=147108343]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 51.745262, 29.675, -12.426052)
+
+[node name="spawn18" type="Node3D" parent="spawn_points/derecha" unique_id=1424353910]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 55.37159, 29.675, -2.0454133)
+
+[node name="spawn19" type="Node3D" parent="spawn_points/derecha" unique_id=1296012624]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 53.145428, 29.675, 7.400272)
+
+[node name="spawn20" type="Node3D" parent="spawn_points/derecha" unique_id=614684461]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 48.700146, 29.675, 17.042915)
+
+[node name="spawn21" type="Node3D" parent="spawn_points/derecha" unique_id=2109357565]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 44.236046, 29.675, 26.37531)
+
+[node name="spawn22" type="Node3D" parent="spawn_points/derecha" unique_id=606406364]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 38.23627, 24.613, -34.192066)
+
+[node name="spawn23" type="Node3D" parent="spawn_points/derecha" unique_id=2139866299]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 45.22583, 24.613, -25.059477)
+
+[node name="spawn24" type="Node3D" parent="spawn_points/derecha" unique_id=893277146]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 47.784523, 24.613, -14.897451)
+
+[node name="spawn25" type="Node3D" parent="spawn_points/derecha" unique_id=1243602339]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 51.25358, 24.613, -3.7966602)
+
+[node name="spawn26" type="Node3D" parent="spawn_points/derecha" unique_id=1788694868]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 48.358807, 24.613, 5.221867)
+
+[node name="spawn27" type="Node3D" parent="spawn_points/derecha" unique_id=696908531]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 43.894985, 24.613, 18.479208)
+
+[node name="spawn28" type="Node3D" parent="spawn_points/derecha" unique_id=1377184079]
+transform = Transform3D(-0.9949322, 0, -0.10054813, 0, 1, 0, 0.10054813, 0, -0.9949322, 40.197586, 24.613, 28.243935)
 
 [node name="Player" parent="." unique_id=1280943325 instance=ExtResource("1_cgud6")]
 transform = Transform3D(1, 0, 0, 0, 0.98480767, 0.17364816, 0, -0.17364816, 0.98480767, 0, 30, 32)
@@ -401,5 +441,1103 @@ texture = SubResource("CompressedTexture2D_imdew")
 
 [node name="Cannon" parent="." unique_id=1293275222 instance=ExtResource("12_lra4j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 24.586023, -46)
+
+[node name="publico" type="Node3D" parent="." unique_id=1330570478]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 8.405635, 39.85785)
+
+[node name="Sprite3D" type="Sprite3D" parent="publico" unique_id=668845392]
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D2" type="Sprite3D" parent="publico" unique_id=1942624361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9029255, 0, 0)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D3" type="Sprite3D" parent="publico" unique_id=1558467858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.220353, 0, 0)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D4" type="Sprite3D" parent="publico" unique_id=248398009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.174511, 0, 0)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D5" type="Sprite3D" parent="publico" unique_id=1420700395]
+transform = Transform3D(0.9394209, 0, -0.34276578, 0, 1, 0, 0.34276578, 0, 0.9394209, -23.845198, 0, -4.558922)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D6" type="Sprite3D" parent="publico" unique_id=1502326710]
+transform = Transform3D(0.9394209, 0, -0.34276578, 0, 1, 0, 0.34276578, 0, 0.9394209, -28.451109, 0, -6.239479)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D7" type="Sprite3D" parent="publico" unique_id=1962335206]
+transform = Transform3D(0.9394209, 0, -0.34276578, 0, 1, 0, 0.34276578, 0, 0.9394209, -33.44641, 0, -8.062111)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D8" type="Sprite3D" parent="publico" unique_id=227103603]
+transform = Transform3D(0.9394209, 0, -0.34276578, 0, 1, 0, 0.34276578, 0, 0.9394209, -18.984154, 0, -2.7852783)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D9" type="Sprite3D" parent="publico" unique_id=2138133946]
+transform = Transform3D(0.9106341, 0, 0.4132136, 0, 1, 0, -0.4132136, 0, 0.9106341, 26.22671, 0, -8.737106)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D10" type="Sprite3D" parent="publico" unique_id=1429174724]
+transform = Transform3D(0.9106341, 0, 0.4132136, 0, 1, 0, -0.4132136, 0, 0.9106341, 21.76194, 0, -6.711151)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D11" type="Sprite3D" parent="publico" unique_id=1194463486]
+transform = Transform3D(0.9106341, 0, 0.4132136, 0, 1, 0, -0.4132136, 0, 0.9106341, 16.919708, 0, -4.513916)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D12" type="Sprite3D" parent="publico" unique_id=183839781]
+transform = Transform3D(0.9106341, 0, 0.4132136, 0, 1, 0, -0.4132136, 0, 0.9106341, 30.938797, 0, -10.875282)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D13" type="Sprite3D" parent="publico" unique_id=1515250248]
+transform = Transform3D(0.85193104, 0, 0.523654, 0, 1, 0, -0.523654, 0, 0.85193104, 47.096462, 0, -17.849167)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D14" type="Sprite3D" parent="publico" unique_id=2032863866]
+transform = Transform3D(0.85193104, 0, 0.523654, 0, 1, 0, -0.523654, 0, 0.85193104, 42.919506, 0, -15.281731)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D15" type="Sprite3D" parent="publico" unique_id=1018397121]
+transform = Transform3D(0.85193104, 0, 0.523654, 0, 1, 0, -0.523654, 0, 0.85193104, 38.389427, 0, -12.497238)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D16" type="Sprite3D" parent="publico" unique_id=517150211]
+transform = Transform3D(0.85193104, 0, 0.523654, 0, 1, 0, -0.523654, 0, 0.85193104, 51.504787, 0, -20.558823)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D17" type="Sprite3D" parent="publico" unique_id=1159652553]
+transform = Transform3D(0.61652946, 0, 0.7873318, 0, 1, 0, -0.7873318, 0, 0.61652946, 67.238625, 0, -40.32134)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D18" type="Sprite3D" parent="publico" unique_id=569216945]
+transform = Transform3D(0.61652946, 0, 0.7873318, 0, 1, 0, -0.7873318, 0, 0.61652946, 64.21583, 0, -36.461113)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D19" type="Sprite3D" parent="publico" unique_id=944579241]
+transform = Transform3D(0.61652946, 0, 0.7873318, 0, 1, 0, -0.7873318, 0, 0.61652946, 60.937477, 0, -32.27453)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D20" type="Sprite3D" parent="publico" unique_id=1739689898]
+transform = Transform3D(0.61652946, 0, 0.7873318, 0, 1, 0, -0.7873318, 0, 0.61652946, 70.42886, 0, -44.3954)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D21" type="Sprite3D" parent="publico" unique_id=956853825]
+transform = Transform3D(0.9947534, 0, 0.102301806, 0, 1, 0, -0.102301806, 0, 0.9947534, -0.013049364, 21.438433, -173.65811)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D22" type="Sprite3D" parent="publico" unique_id=1043063414]
+transform = Transform3D(0.9947534, 0, 0.102301806, 0, 1, 0, -0.102301806, 0, 0.9947534, -4.890251, 21.438433, -173.15654)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D23" type="Sprite3D" parent="publico" unique_id=1496202690]
+transform = Transform3D(0.9947534, 0, 0.102301806, 0, 1, 0, -0.102301806, 0, 0.9947534, -10.17978, 21.438433, -172.61255)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D24" type="Sprite3D" parent="publico" unique_id=1314960499]
+transform = Transform3D(0.9947534, 0, 0.102301806, 0, 1, 0, -0.102301806, 0, 0.9947534, 5.1343136, 21.438433, -174.18747)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D25" type="Sprite3D" parent="publico" unique_id=81745925]
+transform = Transform3D(0.99994534, 0, -0.010458805, 0, 1, 0, 0.010458805, 0, 0.99994534, 21.698689, 21.438433, -173.37766)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D26" type="Sprite3D" parent="publico" unique_id=498292281]
+transform = Transform3D(0.99994534, 0, -0.010458805, 0, 1, 0, 0.010458805, 0, 0.99994534, 16.796034, 21.438433, -173.42894)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D27" type="Sprite3D" parent="publico" unique_id=723827254]
+transform = Transform3D(0.99994534, 0, -0.010458805, 0, 1, 0, 0.010458805, 0, 0.99994534, 11.478897, 21.438433, -173.48454)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D28" type="Sprite3D" parent="publico" unique_id=1057890184]
+transform = Transform3D(0.99994534, 0, -0.010458805, 0, 1, 0, 0.010458805, 0, 0.99994534, 26.872917, 21.438433, -173.32353)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D29" type="Sprite3D" parent="publico" unique_id=1447610516]
+transform = Transform3D(0.81822467, 0, 0.5748988, 0, 1, 0, -0.5748988, 0, 0.81822467, -56.33194, 21.438433, -155.53278)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D30" type="Sprite3D" parent="publico" unique_id=735237411]
+transform = Transform3D(0.81822467, 0, 0.5748988, 0, 1, 0, -0.5748988, 0, 0.81822467, -60.34363, 21.438433, -152.71408)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D31" type="Sprite3D" parent="publico" unique_id=197838096]
+transform = Transform3D(0.81822467, 0, 0.5748988, 0, 1, 0, -0.5748988, 0, 0.81822467, -64.69448, 21.438433, -149.6571)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D32" type="Sprite3D" parent="publico" unique_id=306429923]
+transform = Transform3D(0.81822467, 0, 0.5748988, 0, 1, 0, -0.5748988, 0, 0.81822467, -52.098022, 21.438433, -158.50758)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D33" type="Sprite3D" parent="publico" unique_id=1806175894]
+transform = Transform3D(0.845407, 0, 0.53412265, 0, 1, 0, -0.53412265, 0, 0.845407, -23.95718, 11.380739, -165.65665)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D34" type="Sprite3D" parent="publico" unique_id=1594078223]
+transform = Transform3D(0.845407, 0, 0.53412265, 0, 1, 0, -0.53412265, 0, 0.845407, -53.550774, 11.380739, -144.11005)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D35" type="Sprite3D" parent="publico" unique_id=1384503538]
+transform = Transform3D(0.845407, 0, 0.53412265, 0, 1, 0, -0.53412265, 0, 0.845407, -30.575535, 11.380739, -161.68336)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D36" type="Sprite3D" parent="publico" unique_id=1549981025]
+transform = Transform3D(0.845407, 0, 0.53412265, 0, 1, 0, -0.53412265, 0, 0.845407, -45.031227, 11.380739, -149.49265)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D37" type="Sprite3D" parent="publico" unique_id=659383879]
+transform = Transform3D(0.845407, 0, 0.53412265, 0, 1, 0, -0.53412265, 0, 0.845407, -30.056652, -4.1193542, -149.49265)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D38" type="Sprite3D" parent="publico" unique_id=209794684]
+transform = Transform3D(0.845407, 0, 0.53412265, 0, 1, 0, -0.53412265, 0, 0.845407, -37.22843, -4.391926, -146.86766)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D39" type="Sprite3D" parent="publico" unique_id=30307452]
+transform = Transform3D(-0.33393148, 0, 0.9425974, 0, 1, 0, -0.9425974, 0, -0.33393148, -90.07695, 11.380739, -67.32356)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D40" type="Sprite3D" parent="publico" unique_id=511230317]
+transform = Transform3D(-0.33393148, 0, 0.9425974, 0, 1, 0, -0.9425974, 0, -0.33393148, -75.608635, 11.380739, -33.697613)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D41" type="Sprite3D" parent="publico" unique_id=697698058]
+transform = Transform3D(-0.33393148, 0, 0.9425974, 0, 1, 0, -0.9425974, 0, -0.33393148, -87.66573, 11.380739, -59.990376)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D42" type="Sprite3D" parent="publico" unique_id=1746009180]
+transform = Transform3D(-0.33393148, 0, 0.9425974, 0, 1, 0, -0.9425974, 0, -0.33393148, -78.973816, 11.380739, -43.19659)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D43" type="Sprite3D" parent="publico" unique_id=164420975]
+transform = Transform3D(0.6201004, 0, -0.7845226, 0, 1, 0, 0.7845226, 0, 0.6201004, -62.0878, 14.149107, -22.895443)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D44" type="Sprite3D" parent="publico" unique_id=814858089]
+transform = Transform3D(0.6201004, 0, -0.7845226, 0, 1, 0, 0.7845226, 0, 0.6201004, -65.38513, 14.149107, -27.067085)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D45" type="Sprite3D" parent="publico" unique_id=470198009]
+transform = Transform3D(0.6201004, 0, -0.7845226, 0, 1, 0, 0.7845226, 0, 0.6201004, -55.838776, 14.149107, -14.989464)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D46" type="Sprite3D" parent="publico" unique_id=1509893839]
+transform = Transform3D(0.99206173, 0, -0.12575227, 0, 1, 0, 0.12575227, 0, 0.99206173, -14.222893, 14.149107, 3.6536255)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D47" type="Sprite3D" parent="publico" unique_id=198515715]
+transform = Transform3D(0.99206173, 0, -0.12575227, 0, 1, 0, 0.12575227, 0, 0.99206173, -19.086895, 14.149107, 3.0370789)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D48" type="Sprite3D" parent="publico" unique_id=2096969923]
+transform = Transform3D(-0.2344904, 0, -0.97211856, 0, 1, 0, 0.97211856, 0, -0.2344904, 78.80901, 11.380739, -41.90451)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D49" type="Sprite3D" parent="publico" unique_id=148712590]
+transform = Transform3D(-0.2344904, 0, -0.97211856, 0, 1, 0, 0.97211856, 0, -0.2344904, 85.03241, 11.380739, -77.97814)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D50" type="Sprite3D" parent="publico" unique_id=1921917703]
+transform = Transform3D(-0.2344904, 0, -0.97211856, 0, 1, 0, 0.97211856, 0, -0.2344904, 80.78974, 11.380739, -49.3655)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D51" type="Sprite3D" parent="publico" unique_id=1145111143]
+transform = Transform3D(-0.2344904, 0, -0.97211856, 0, 1, 0, 0.97211856, 0, -0.2344904, 82.66934, 11.380739, -68.181656)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D52" type="Sprite3D" parent="publico" unique_id=464564215]
+transform = Transform3D(-0.2344904, 0, -0.97211856, 0, 1, 0, 0.97211856, 0, -0.2344904, 75.24254, -4.391926, -64.62967)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D53" type="Sprite3D" parent="publico" unique_id=1757591312]
+transform = Transform3D(0.85193104, 0, 0.523654, 0, 1, 0, -0.523654, 0, 0.85193104, 47.096462, 14.119986, -7.636795)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D54" type="Sprite3D" parent="publico" unique_id=760308353]
+transform = Transform3D(0.85193104, 0, 0.523654, 0, 1, 0, -0.523654, 0, 0.85193104, 42.919506, 14.119986, -5.069359)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D55" type="Sprite3D" parent="publico" unique_id=905287161]
+transform = Transform3D(0.85193104, 0, 0.523654, 0, 1, 0, -0.523654, 0, 0.85193104, 51.504787, 14.119986, -10.346451)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D56" type="Sprite3D" parent="publico" unique_id=786559553]
+transform = Transform3D(0.61652946, 0, 0.7873318, 0, 1, 0, -0.7873318, 0, 0.61652946, 64.21583, 14.119986, -26.248741)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D57" type="Sprite3D" parent="publico" unique_id=241938661]
+transform = Transform3D(0.9394198, 0, -0.34276885, 0, 1, 0, 0.34276885, 0, 0.9394198, 24.544239, 2.4324455, -162.2681)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D58" type="Sprite3D" parent="publico" unique_id=1477417362]
+transform = Transform3D(0.9394198, 0, -0.34276885, 0, 1, 0, 0.34276885, 0, 0.9394198, 52.494728, 2.4324455, -147.1901)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D59" type="Sprite3D" parent="publico" unique_id=575841952]
+transform = Transform3D(0.9394198, 0, -0.34276885, 0, 1, 0, 0.34276885, 0, 0.9394198, 34.011196, 2.4324455, -158.81387)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D60" type="Sprite3D" parent="publico" unique_id=606612383]
+transform = Transform3D(-0.9997696, 0, 0.021461906, 0, 1, 0, -0.021461906, 0, -0.9997696, 12.92161, 5.2008133, -158.60774)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D61" type="Sprite3D" parent="publico" unique_id=1320386390]
+transform = Transform3D(-0.9997696, 0, 0.021461906, 0, 1, 0, -0.021461906, 0, -0.9997696, -2.4697094, 5.2008133, -158.93816)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D62" type="Sprite3D" parent="publico" unique_id=706544800]
+transform = Transform3D(0.6171874, 0, -0.7868162, 0, 1, 0, 0.7868162, 0, 0.6171874, -57.56698, 0, -32.833057)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D63" type="Sprite3D" parent="publico" unique_id=88352180]
+transform = Transform3D(0.6171874, 0, -0.7868162, 0, 1, 0, 0.7868162, 0, 0.6171874, -60.593002, 0, -36.69076)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D64" type="Sprite3D" parent="publico" unique_id=1838649765]
+transform = Transform3D(0.6171874, 0, -0.7868162, 0, 1, 0, 0.7868162, 0, 0.6171874, -63.874855, 0, -40.8746)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D65" type="Sprite3D" parent="publico" unique_id=596528856]
+transform = Transform3D(0.6171874, 0, -0.7868162, 0, 1, 0, 0.7868162, 0, 0.6171874, -54.373337, 0, -28.76167)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D66" type="Sprite3D" parent="publico" unique_id=1311756877]
+transform = Transform3D(0.31010503, 0, -0.95070225, 0, 1, 0, 0.95070225, 0, 0.31010503, -68.6969, 0, -54.408558)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D67" type="Sprite3D" parent="publico" unique_id=399465564]
+transform = Transform3D(0.31010503, 0, -0.95070225, 0, 1, 0, 0.95070225, 0, 0.31010503, -70.21732, 0, -59.069782)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D68" type="Sprite3D" parent="publico" unique_id=1142788228]
+transform = Transform3D(0.31010503, 0, -0.95070225, 0, 1, 0, 0.95070225, 0, 0.31010503, -71.86628, 0, -64.12507)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D69" type="Sprite3D" parent="publico" unique_id=1099948962]
+transform = Transform3D(0.6171874, 0, -0.7868162, 0, 1, 0, 0.7868162, 0, 0.6171874, -74.50964, 25.309343, -32.833057)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D70" type="Sprite3D" parent="publico" unique_id=1544207807]
+transform = Transform3D(0.6171874, 0, -0.7868162, 0, 1, 0, 0.7868162, 0, 0.6171874, -77.535675, 25.309343, -36.69076)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D71" type="Sprite3D" parent="publico" unique_id=604774521]
+transform = Transform3D(0.6171874, 0, -0.7868162, 0, 1, 0, 0.7868162, 0, 0.6171874, -80.81752, 25.309343, -40.8746)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D72" type="Sprite3D" parent="publico" unique_id=1393520046]
+transform = Transform3D(0.6171874, 0, -0.7868162, 0, 1, 0, 0.7868162, 0, 0.6171874, -71.31601, 25.309343, -28.76167)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D73" type="Sprite3D" parent="publico" unique_id=1456830299]
+transform = Transform3D(0.31010503, 0, -0.95070225, 0, 1, 0, 0.95070225, 0, 0.31010503, -85.63957, 25.309343, -54.408558)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D74" type="Sprite3D" parent="publico" unique_id=1284416266]
+transform = Transform3D(0.31010503, 0, -0.95070225, 0, 1, 0, 0.95070225, 0, 0.31010503, -87.15999, 25.309343, -59.069782)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D75" type="Sprite3D" parent="publico" unique_id=1828186210]
+transform = Transform3D(0.31010503, 0, -0.95070225, 0, 1, 0, 0.95070225, 0, 0.31010503, -88.808945, 25.309343, -64.12507)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D76" type="Sprite3D" parent="publico" unique_id=1704507416]
+transform = Transform3D(0.59314257, 0, 0.8050975, 0, 1, 0, -0.8050975, 0, 0.59314257, 78.07584, 23.103075, -24.577362)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D77" type="Sprite3D" parent="publico" unique_id=2118446732]
+transform = Transform3D(0.59314257, 0, 0.8050975, 0, 1, 0, -0.8050975, 0, 0.59314257, 75.16772, 23.103075, -20.63002)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D78" type="Sprite3D" parent="publico" unique_id=1541092661]
+transform = Transform3D(0.59314257, 0, 0.8050975, 0, 1, 0, -0.8050975, 0, 0.59314257, 72.013725, 23.103075, -16.348972)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D79" type="Sprite3D" parent="publico" unique_id=1733030107]
+transform = Transform3D(0.59314257, 0, 0.8050975, 0, 1, 0, -0.8050975, 0, 0.59314257, 81.145065, 23.103075, -28.743347)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D80" type="Sprite3D" parent="publico" unique_id=507404570]
+transform = Transform3D(0.8331702, 0, 0.5530165, 0, 1, 0, -0.5530165, 0, 0.8331702, 60.261868, 23.103075, -8.08374)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D81" type="Sprite3D" parent="publico" unique_id=1318090464]
+transform = Transform3D(0.8331702, 0, 0.5530165, 0, 1, 0, -0.5530165, 0, 0.8331702, 56.176888, 23.103075, -5.372345)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D82" type="Sprite3D" parent="publico" unique_id=625412972]
+transform = Transform3D(0.8331702, 0, 0.5530165, 0, 1, 0, -0.5530165, 0, 0.8331702, 51.746574, 23.103075, -2.431717)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D83" type="Sprite3D" parent="publico" unique_id=143503234]
+transform = Transform3D(0.8331702, 0, 0.5530165, 0, 1, 0, -0.5530165, 0, 0.8331702, 64.57312, 23.103075, -10.945328)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D84" type="Sprite3D" parent="publico" unique_id=1715750130]
+transform = Transform3D(0.2074584, 0, 0.97824377, 0, 1, 0, -0.97824377, 0, 0.2074584, 86.59779, 23.103075, -50.874763)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D85" type="Sprite3D" parent="publico" unique_id=1834215737]
+transform = Transform3D(0.2074584, 0, 0.97824377, 0, 1, 0, -0.97824377, 0, 0.2074584, 85.580635, 23.103075, -46.07851)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D86" type="Sprite3D" parent="publico" unique_id=546440611]
+transform = Transform3D(0.2074584, 0, 0.97824377, 0, 1, 0, -0.97824377, 0, 0.2074584, 84.47749, 23.103075, -40.876766)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D87" type="Sprite3D" parent="publico" unique_id=2049290709]
+transform = Transform3D(0.2074584, 0, 0.97824377, 0, 1, 0, -0.97824377, 0, 0.2074584, 87.67129, 23.103075, -55.936695)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D88" type="Sprite3D" parent="publico" unique_id=1215881704]
+transform = Transform3D(0.08372389, 0, 0.9964889, 0, 1, 0, -0.9964889, 0, 0.08372389, 91.64043, 23.103075, -73.081696)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D89" type="Sprite3D" parent="publico" unique_id=1963159715]
+transform = Transform3D(0.08372389, 0, 0.9964889, 0, 1, 0, -0.9964889, 0, 0.08372389, 91.22994, 23.103075, -68.19599)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D90" type="Sprite3D" parent="publico" unique_id=1058565485]
+transform = Transform3D(0.97271097, 0, -0.23202036, 0, 1, 0, 0.23202036, 0, 0.97271097, -15.446441, 25.956617, 11.979141)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D91" type="Sprite3D" parent="publico" unique_id=1628031149]
+transform = Transform3D(0.97271097, 0, -0.23202036, 0, 1, 0, 0.23202036, 0, 0.97271097, -20.215569, 25.956617, 10.841553)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D92" type="Sprite3D" parent="publico" unique_id=1534736788]
+transform = Transform3D(0.97271097, 0, -0.23202036, 0, 1, 0, 0.23202036, 0, 0.97271097, -25.38789, 25.956617, 9.607803)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D93" type="Sprite3D" parent="publico" unique_id=1569855791]
+transform = Transform3D(0.97271097, 0, -0.23202036, 0, 1, 0, 0.23202036, 0, 0.97271097, -10.4131365, 25.956617, 13.179726)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D94" type="Sprite3D" parent="publico" unique_id=1100934589]
+transform = Transform3D(0.8342564, 0, -0.5513768, 0, 1, 0, 0.5513768, 0, 0.8342564, -37.583164, 25.956617, 2.0120468)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D95" type="Sprite3D" parent="publico" unique_id=1413349574]
+transform = Transform3D(0.8342564, 0, -0.5513768, 0, 1, 0, 0.5513768, 0, 0.8342564, -41.67346, 25.956617, -0.69130707)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D96" type="Sprite3D" parent="publico" unique_id=1109464246]
+transform = Transform3D(0.8342564, 0, -0.5513768, 0, 1, 0, 0.5513768, 0, 0.8342564, -46.10956, 25.956617, -3.6232147)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D97" type="Sprite3D" parent="publico" unique_id=115388284]
+transform = Transform3D(0.8342564, 0, -0.5513768, 0, 1, 0, 0.5513768, 0, 0.8342564, -33.266296, 25.956617, 4.865158)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D98" type="Sprite3D" parent="publico" unique_id=196421017]
+transform = Transform3D(0.98165774, 0, 0.19065177, 0, 1, 0, -0.19065177, 0, 0.98165774, 12.091751, 25.956617, 9.565582)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D99" type="Sprite3D" parent="publico" unique_id=593097237]
+transform = Transform3D(0.98165774, 0, 0.19065177, 0, 1, 0, -0.19065177, 0, 0.98165774, 7.278761, 25.956617, 10.500343)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D100" type="Sprite3D" parent="publico" unique_id=1629292224]
+transform = Transform3D(0.98165774, 0, 0.19065177, 0, 1, 0, -0.19065177, 0, 0.98165774, 2.0588646, 25.956617, 11.514122)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D101" type="Sprite3D" parent="publico" unique_id=1470450141]
+transform = Transform3D(0.98165774, 0, 0.19065177, 0, 1, 0, -0.19065177, 0, 0.98165774, 17.17135, 25.956617, 8.579056)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D102" type="Sprite3D" parent="publico" unique_id=2072987165]
+transform = Transform3D(0.95018107, 0, 0.31169868, 0, 1, 0, -0.31169868, 0, 0.95018107, 34.506176, 25.956617, 5.5443954)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D103" type="Sprite3D" parent="publico" unique_id=1963878054]
+transform = Transform3D(0.95018107, 0, 0.31169868, 0, 1, 0, -0.31169868, 0, 0.95018107, 29.847504, 25.956617, 7.072632)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D104" type="Sprite3D" parent="publico" unique_id=1110736059]
+transform = Transform3D(-0.9737261, 0, 0.22772282, 0, 1, 0, -0.22772282, 0, -0.9737261, 23.609045, 11.635839, -168.77718)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D105" type="Sprite3D" parent="publico" unique_id=95211440]
+transform = Transform3D(-0.9737261, 0, 0.22772282, 0, 1, 0, -0.22772282, 0, -0.9737261, 28.38315, 11.635839, -167.66066)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D106" type="Sprite3D" parent="publico" unique_id=778132427]
+transform = Transform3D(-0.9737261, 0, 0.22772282, 0, 1, 0, -0.22772282, 0, -0.9737261, 33.560867, 11.635839, -166.44975)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D107" type="Sprite3D" parent="publico" unique_id=1128737165]
+transform = Transform3D(-0.9737261, 0, 0.22772282, 0, 1, 0, -0.22772282, 0, -0.9737261, 18.570488, 11.635839, -169.95552)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D108" type="Sprite3D" parent="publico" unique_id=1169347202]
+transform = Transform3D(-0.8366829, 0, 0.54768753, 0, 1, 0, -0.54768753, 0, -0.8366829, 45.789562, 11.635839, -158.90793)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D109" type="Sprite3D" parent="publico" unique_id=1788777421]
+transform = Transform3D(-0.8366829, 0, 0.54768753, 0, 1, 0, -0.54768753, 0, -0.8366829, 49.891754, 11.635839, -156.22266)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D110" type="Sprite3D" parent="publico" unique_id=2115306949]
+transform = Transform3D(-0.8366829, 0, 0.54768753, 0, 1, 0, -0.54768753, 0, -0.8366829, 54.340755, 11.635839, -153.31035)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D111" type="Sprite3D" parent="publico" unique_id=142157691]
+transform = Transform3D(-0.8366829, 0, 0.54768753, 0, 1, 0, -0.54768753, 0, -0.8366829, 41.46014, 11.635839, -161.74196)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D112" type="Sprite3D" parent="publico" unique_id=763847849]
+transform = Transform3D(-0.9808064, 0, -0.19498472, 0, 1, 0, 0.19498472, 0, -0.9808064, -3.9182224, 11.635839, -166.24203)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D113" type="Sprite3D" parent="publico" unique_id=634690237]
+transform = Transform3D(-0.9808064, 0, -0.19498472, 0, 1, 0, 0.19498472, 0, -0.9808064, 0.8905945, 11.635839, -167.19803)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D114" type="Sprite3D" parent="publico" unique_id=486066433]
+transform = Transform3D(-0.9808064, 0, -0.19498472, 0, 1, 0, 0.19498472, 0, -0.9808064, 6.1059647, 11.635839, -168.23485)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D115" type="Sprite3D" parent="publico" unique_id=14193238]
+transform = Transform3D(-0.9808064, 0, -0.19498472, 0, 1, 0, 0.19498472, 0, -0.9808064, -8.993412, 11.635839, -165.2331)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D116" type="Sprite3D" parent="publico" unique_id=1180075718]
+transform = Transform3D(-0.8760986, 0, -0.4821319, 0, 1, 0, 0.4821319, 0, -0.8760986, -33.07039, 21.263182, -165.94489)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D117" type="Sprite3D" parent="publico" unique_id=199742735]
+transform = Transform3D(-0.8760986, 0, -0.4821319, 0, 1, 0, 0.4821319, 0, -0.8760986, -46.557793, 21.263182, -158.52252)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D118" type="Sprite3D" parent="publico" unique_id=1065218437]
+transform = Transform3D(-0.9882836, 0, -0.15262814, 0, 1, 0, 0.15262814, 0, -0.9882836, -18.935673, 21.263182, -168.51978)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D119" type="Sprite3D" parent="publico" unique_id=1210563690]
+transform = Transform3D(-0.9882836, 0, -0.15262814, 0, 1, 0, 0.15262814, 0, -0.9882836, -14.090189, 21.263182, -169.2681)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D120" type="Sprite3D" parent="publico" unique_id=154077245]
+transform = Transform3D(-0.8737081, 0, -0.4864508, 0, 1, 0, 0.4864508, 0, -0.8737081, -38.69222, 3.4004269, -154.6)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D121" type="Sprite3D" parent="publico" unique_id=1399104576]
+transform = Transform3D(-0.8737081, 0, -0.4864508, 0, 1, 0, 0.4864508, 0, -0.8737081, -34.4085, 3.4004269, -156.98503)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D122" type="Sprite3D" parent="publico" unique_id=898888947]
+transform = Transform3D(-0.8737081, 0, -0.4864508, 0, 1, 0, 0.4864508, 0, -0.8737081, -29.762617, 3.4004269, -159.5717)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D123" type="Sprite3D" parent="publico" unique_id=1775516878]
+transform = Transform3D(-0.8737081, 0, -0.4864508, 0, 1, 0, 0.4864508, 0, -0.8737081, -43.213234, 3.4004269, -152.08287)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D124" type="Sprite3D" parent="publico" unique_id=264940936]
+transform = Transform3D(-0.8737081, 0, -0.4864508, 0, 1, 0, 0.4864508, 0, -0.8737081, -50.51742, -3.5393925, -137.52365)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D125" type="Sprite3D" parent="publico" unique_id=866342760]
+transform = Transform3D(-0.8737081, 0, -0.4864508, 0, 1, 0, 0.4864508, 0, -0.8737081, -46.233704, -3.5393925, -139.90868)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D126" type="Sprite3D" parent="publico" unique_id=83116883]
+transform = Transform3D(-0.8737081, 0, -0.4864508, 0, 1, 0, 0.4864508, 0, -0.8737081, -41.587822, -3.5393925, -142.49535)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D127" type="Sprite3D" parent="publico" unique_id=1599601971]
+transform = Transform3D(-0.8737081, 0, -0.4864508, 0, 1, 0, 0.4864508, 0, -0.8737081, -55.038437, -3.5393925, -135.00652)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D128" type="Sprite3D" parent="publico" unique_id=1596380714]
+transform = Transform3D(0.9947534, 0, 0.102301806, 0, 1, 0, -0.102301806, 0, 0.9947534, -14.727243, -6.8973484, -157.15889)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D129" type="Sprite3D" parent="publico" unique_id=81909035]
+transform = Transform3D(0.99994534, 0, -0.010458805, 0, 1, 0, 0.010458805, 0, 0.99994534, 1.8371315, -6.8973484, -156.34908)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D130" type="Sprite3D" parent="publico" unique_id=613288709]
+transform = Transform3D(0.99994534, 0, -0.010458805, 0, 1, 0, 0.010458805, 0, 0.99994534, -3.0655231, -6.8973484, -156.40036)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D131" type="Sprite3D" parent="publico" unique_id=1008276690]
+transform = Transform3D(0.99994534, 0, -0.010458805, 0, 1, 0, 0.010458805, 0, 0.99994534, -8.38266, -6.8973484, -156.45596)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D132" type="Sprite3D" parent="publico" unique_id=1697731788]
+transform = Transform3D(0.99994534, 0, -0.010458805, 0, 1, 0, 0.010458805, 0, 0.99994534, 7.01136, -6.8973484, -156.29495)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D133" type="Sprite3D" parent="publico" unique_id=774377564]
+transform = Transform3D(0.971798, 0, -0.235815, 0, 1, 0, 0.235815, 0, 0.971798, 23.966927, -6.8973484, -153.39983)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D134" type="Sprite3D" parent="publico" unique_id=1517001112]
+transform = Transform3D(0.9390303, 0, -0.34383437, 0, 1, 0, 0.34383437, 0, 0.9390303, 39.30962, -6.8973484, -147.10411)
+modulate = Color(0.7428341, 0.15736148, 0.21060324, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D135" type="Sprite3D" parent="publico" unique_id=1693376384]
+transform = Transform3D(0.9390303, 0, -0.34383437, 0, 1, 0, 0.34383437, 0, 0.9390303, 34.705627, -6.8973484, -148.7899)
+modulate = Color(0.00999999, 0.24100024, 1, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D136" type="Sprite3D" parent="publico" unique_id=270145233]
+transform = Transform3D(0.9390303, 0, -0.34383437, 0, 1, 0, 0.34383437, 0, 0.9390303, 29.712399, -6.8973484, -150.61821)
+modulate = Color(0.32428592, 0.62747484, 0.16313556, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
+
+[node name="Sprite3D137" type="Sprite3D" parent="publico" unique_id=1182128420]
+transform = Transform3D(0.9390303, 0, -0.34383437, 0, 1, 0, 0.34383437, 0, 0.9390303, 44.16864, -6.8973484, -145.32494)
+modulate = Color(0.88, 0.7186667, 0, 1)
+billboard = 1
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("11_pg1pp")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

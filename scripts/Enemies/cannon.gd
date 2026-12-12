@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var timer = $Timer
 @onready var cannon = $AnimatedSprite3D
+@onready var audio = $AudioStreamPlayer3D
 
 const CANNON_BULLET = preload("uid://c35yfwbajct7b")
 var bullet: Node3D = null
@@ -36,12 +37,12 @@ func _set_state(state: CannonState):
 			cannon.play("head")
 			
 		CannonState.blink:
+			audio.play()
 			timer.start(1.0 / 12.0)
 			cannon.play("blink")
 			
 		CannonState.explode:
 			cannon.play("explode")
-			
 			bullet = CANNON_BULLET.instantiate()
 			add_child(bullet)
 			bullet.global_position = global_position

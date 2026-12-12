@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cvfctmlp7fujc"]
+
+[ext_resource type="Script" uid="uid://ceoi7lyr5ffir" path="res://scripts/win.gd" id="1_826fv"]
+[ext_resource type="Texture2D" uid="uid://dg63q570fhesy" path="res://Assets/win1.png" id="1_r4oei"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uherw"]
+bg_color = Color(0.18039216, 0.13333334, 0.1882353, 1)
+
+[node name="Win" type="Panel" unique_id=753926851]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uherw")
+script = ExtResource("1_826fv")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1805370922]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_r4oei")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="menu" type="Button" parent="." unique_id=720717877]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 863.0
+offset_right = 484.0
+offset_bottom = 1000.0
+theme_override_font_sizes/font_size = 44
+text = "Menu"
+
+[node name="next_level" type="Button" parent="." unique_id=195187843]
+layout_mode = 0
+offset_left = 1380.0
+offset_top = 863.0
+offset_right = 1696.0
+offset_bottom = 1000.0
+theme_override_font_sizes/font_size = 44
+text = "Siguiente nivel"
+
+[connection signal="pressed" from="menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="next_level" to="." method="_on_next_level_pressed"]

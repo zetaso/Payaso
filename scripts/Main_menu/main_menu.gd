@@ -40,39 +40,28 @@ func _on_custom_pressed() -> void:
 
 
 func _on_level_1_pressed() -> void:
-	GlobalSignals.paiasoLVL = 0.3
-	GlobalSignals.cannonLVL = 0
-	GlobalSignals.ninoLVL = 0
-	GlobalSignals.mausLVL = false
-	get_tree().change_scene_to_file("res://scenes/root_scene.tscn")
+	GlobalSignals.current_level = 0
+	GlobalSignals._play_level(0)
+	
 
 func _on_level_2_pressed() -> void:
-	GlobalSignals.paiasoLVL = 0.4
-	GlobalSignals.cannonLVL = 0
-	GlobalSignals.ninoLVL = 0.1
-	GlobalSignals.mausLVL = false
-	get_tree().change_scene_to_file("res://scenes/root_scene.tscn")
+	GlobalSignals.current_level = 1
+	GlobalSignals._play_level(1)
+	
 
 func _on_level_3_pressed() -> void:
-	GlobalSignals.paiasoLVL = 0.4
-	GlobalSignals.cannonLVL = 0.1
-	GlobalSignals.ninoLVL = 0
-	GlobalSignals.mausLVL = true
-	get_tree().change_scene_to_file("res://scenes/root_scene.tscn")
+	GlobalSignals.current_level = 2
+	GlobalSignals._play_level(2)
+	
 	
 func _on_level_4_pressed() -> void:
-	GlobalSignals.paiasoLVL = 0.4
-	GlobalSignals.cannonLVL = 0.2
-	GlobalSignals.ninoLVL = 0.2
-	GlobalSignals.mausLVL = true
-	get_tree().change_scene_to_file("res://scenes/root_scene.tscn")
+	GlobalSignals.current_level = 3
+	GlobalSignals._play_level(3)
+	
 
 func _on_level_5_pressed() -> void:
-	GlobalSignals.paiasoLVL = 0.8
-	GlobalSignals.cannonLVL = 0.4
-	GlobalSignals.ninoLVL = 0.3
-	GlobalSignals.mausLVL = true
-	get_tree().change_scene_to_file("res://scenes/root_scene.tscn")
+	GlobalSignals.current_level = 4
+	GlobalSignals._play_level(4)
 
 #------------Custom Level------------
 
@@ -81,40 +70,36 @@ func _on_atrasCustom_pressed() -> void:
 	custom_level.visible = false
 
 func _on_paiaso_down_pressed() -> void:
-	paiaso_level = clampf(paiaso_level - 0.1,-0.1,1)
+	paiaso_level = clampf(paiaso_level - 0.1,0,1)
 	paiaso_label.text = str(int(round(paiaso_level*10)))
 	
 func _on_paiaso_up_pressed() -> void:
-	paiaso_level = clampf(paiaso_level + 0.1,-0.1,1)
+	paiaso_level = clampf(paiaso_level + 0.1,0,1)
 	paiaso_label.text = str(int(round(paiaso_level*10)))
 
 func _on_cannon_down_pressed() -> void:
-	cannon_level = clampf(cannon_level - 0.1,-0.1,1)
+	cannon_level = clampf(cannon_level - 0.1,0,1)
 	cannon_label.text = str(int(round(cannon_level*10)))
 	
 func _on_cannon_up_pressed() -> void:
-	cannon_level = clampf(cannon_level + 0.1,-0.1,1)
+	cannon_level = clampf(cannon_level + 0.1,0,1)
 	cannon_label.text = str(int(round(cannon_level*10)))
 
 func _on_nino_down_pressed() -> void:
-	nino_level = clampf(nino_level - 0.1,-0.1,1)
+	nino_level = clampf(nino_level - 0.1,0,1)
 	nino_label.text = str(int(round(nino_level*10)))
 
 func _on_nino_up_pressed() -> void:
-	nino_level = clampf(nino_level + 0.1,-0.1,1)
+	nino_level = clampf(nino_level + 0.1,0,1)
 	nino_label.text = str(int(round(nino_level*10)))
 
 func _on_maus_down_pressed() -> void:
-	maus_level = clampf(maus_level - 0.1,-0.1,1)
+	maus_level = clampf(maus_level - 0.1,0,1)
 	maus_label.text = str(int(round(maus_level*10)))
 
 func _on_maus_up_pressed() -> void:
-	maus_level = clampf(maus_level + 0.1,-0.1,1)
+	maus_level = clampf(maus_level + 0.1,0,1)
 	maus_label.text = str(int(round(maus_level*10)))
 
 func _on_jugar_pressed() -> void:
-	GlobalSignals.paiasoLVL = paiaso_level 
-	GlobalSignals.cannonLVL = cannon_level 
-	GlobalSignals.ninoLVL = nino_level 
-	GlobalSignals.mausLVL = maus_level
-	get_tree().change_scene_to_file("res://scenes/root_scene.tscn")
+	GlobalSignals._play_custom_level(paiaso_level,cannon_level,nino_level,maus_level)

@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cdwt2xn84bfml"]
+
+[ext_resource type="Script" uid="uid://c0t6ftobbsxtm" path="res://scripts/game_over.gd" id="1_wqhvx"]
+[ext_resource type="Texture2D" uid="uid://cmoksqa8l27a0" path="res://Assets/win2.png" id="1_xeevv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gj07p"]
+bg_color = Color(0.18039216, 0.13333334, 0.1882353, 1)
+
+[node name="GameOver" type="Panel" unique_id=1959121813]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gj07p")
+script = ExtResource("1_wqhvx")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=404036273]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_xeevv")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Menu" type="Button" parent="." unique_id=478280282]
+layout_mode = 0
+offset_left = 199.0
+offset_top = 515.0
+offset_right = 434.0
+offset_bottom = 642.0
+theme_override_font_sizes/font_size = 44
+text = "Menu"
+
+[node name="Reintentar" type="Button" parent="." unique_id=2067753082]
+layout_mode = 0
+offset_left = 1376.0
+offset_top = 515.0
+offset_right = 1650.0
+offset_bottom = 642.0
+theme_override_font_sizes/font_size = 44
+text = "Reintentar"
+
+[connection signal="pressed" from="Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="Reintentar" to="." method="_on_reintentar_pressed"]

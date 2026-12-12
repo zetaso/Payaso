@@ -2,12 +2,22 @@
 
 [ext_resource type="Script" uid="uid://nxcrcp5j0d46" path="res://scripts/Main_menu/main_menu.gd" id="1_fd0xn"]
 [ext_resource type="Texture2D" uid="uid://dtv578bjbhw55" path="res://Assets/pashashos-Sheet.png" id="1_ixwx7"]
+[ext_resource type="Texture2D" uid="uid://wqxhveydab7f" path="res://Assets/portada1.png" id="2_0mchr"]
 [ext_resource type="Texture2D" uid="uid://2o5845h7f3es" path="res://Assets/rat.png" id="2_fd0xn"]
 [ext_resource type="Texture2D" uid="uid://583d7ygsa3in" path="res://Assets/cannon_payaso.png" id="3_0mchr"]
 [ext_resource type="Texture2D" uid="uid://0mlf3mmk1gi0" path="res://Assets/nino_aligned.png" id="3_j0yvm"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0h2g"]
-bg_color = Color(0.48032486, 0.03022184, 0.13067997, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j0yvm"]
+texture = ExtResource("2_0mchr")
+modulate_color = Color(0.81, 0.81, 0.81, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ukxgu"]
+texture = ExtResource("2_0mchr")
+modulate_color = Color(0.41, 0.41, 0.41, 0.9411765)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_47fx6"]
+texture = ExtResource("2_0mchr")
+modulate_color = Color(0.23, 0.23, 0.23, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fd0xn"]
 
@@ -33,16 +43,16 @@ grow_vertical = 2
 script = ExtResource("1_fd0xn")
 
 [node name="main" type="Panel" parent="." unique_id=1690671644]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_k0h2g")
+theme_override_styles/panel = SubResource("StyleBoxTexture_j0yvm")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="main" unique_id=194728169]
+visible = false
 layout_mode = 0
 offset_left = 752.0
 offset_top = 307.0
@@ -56,28 +66,28 @@ vertical_alignment = 1
 [node name="play" type="Button" parent="main" unique_id=733455157]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.42800003
+anchor_left = 0.38500002
 anchor_top = 0.61800003
-anchor_right = 0.58400005
-anchor_bottom = 0.693
-offset_left = 0.2399292
+anchor_right = 0.54300004
+anchor_bottom = 0.69600004
+offset_left = -0.2000122
 offset_top = -0.44006348
-offset_right = 3.7198486
-offset_bottom = 3.5599976
+offset_right = -0.5600586
+offset_bottom = 0.3199463
 theme_override_font_sizes/font_size = 44
 text = "Jugar"
 
 [node name="exit" type="Button" parent="main" unique_id=1613673883]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.42800003
-anchor_top = 0.61800003
-anchor_right = 0.58400005
-anchor_bottom = 0.693
-offset_left = -0.7600708
-offset_top = 144.55994
-offset_right = 6.7198486
-offset_bottom = 145.56
+anchor_left = 0.38500002
+anchor_top = 0.75200003
+anchor_right = 0.545
+anchor_bottom = 0.82800007
+offset_left = 0.7999878
+offset_top = -0.16003418
+offset_right = 0.5999756
+offset_bottom = -0.24005127
 theme_override_font_sizes/font_size = 44
 text = "Exit"
 
@@ -89,7 +99,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_k0h2g")
+theme_override_styles/panel = SubResource("StyleBoxTexture_ukxgu")
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="level_select" unique_id=1550709119]
 layout_mode = 0
@@ -160,20 +170,21 @@ text = "Nivel Personalizable"
 [node name="atras" type="Button" parent="level_select" unique_id=125157369]
 layout_mode = 0
 offset_left = 102.0
-offset_top = 85.0
+offset_top = 783.0
 offset_right = 399.0
-offset_bottom = 188.0
+offset_bottom = 886.0
 theme_override_font_sizes/font_size = 44
 text = "Atras"
 
 [node name="custom_level" type="Panel" parent="." unique_id=348864333]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_k0h2g")
+theme_override_styles/panel = SubResource("StyleBoxTexture_47fx6")
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="custom_level" unique_id=1261019900]
 layout_mode = 0
@@ -467,9 +478,9 @@ expand_icon = true
 [node name="atras" type="Button" parent="custom_level" unique_id=1496710940]
 layout_mode = 0
 offset_left = 102.0
-offset_top = 85.0
+offset_top = 817.0
 offset_right = 399.0
-offset_bottom = 188.0
+offset_bottom = 920.0
 theme_override_font_sizes/font_size = 44
 text = "Atras"
 

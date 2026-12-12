@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bh1ry8p8yib1x" path="res://Assets/cannon.png" id="1_7ombq"]
 [ext_resource type="Script" uid="uid://c34i0ge554k6w" path="res://scripts/Enemies/cannon.gd" id="1_dw4db"]
+[ext_resource type="AudioStream" uid="uid://br82mo8rsedk6" path="res://Assets/Audio/cannonboom.ogg" id="3_bs5xo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d3gbw"]
 atlas = ExtResource("1_7ombq")
@@ -139,5 +140,9 @@ animation = &"spark"
 frame_progress = 0.08313575
 
 [node name="Timer" type="Timer" parent="." unique_id=2000457850]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1814233647]
+stream = ExtResource("3_bs5xo")
+unit_size = 30.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
